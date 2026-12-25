@@ -1,0 +1,25 @@
+<div class="cta-box">
+    {% if site.data.settings.blog.CTA_main_box.sync_with_CTA_1 == true %}
+    
+    <p>
+        <strong>{{ site.data.settings.hero.header }}.</strong> {{ site.data.settings.hero.subheader }}. 
+
+        <strong>
+            <a class="cta" href="{{ site.data.settings.hero.button_link }}" target="_blank">
+            {{ site.data.settings.hero.button_text }}
+            </a>
+        </strong>
+    </p>
+
+    {% else %}
+
+    <p>
+        {{ site.data.settings.blog.CTA_main_box.custom_markdown | markdownify | remove: '<p>' | remove: '</p>' }}
+
+        <a class="cta" href="{{ site.data.settings.blog.CTA_main_box.custom_link.url }}" target="_blank">
+            {{ site.data.settings.blog.CTA_main_box.custom_link.title }}
+        </a>
+    </p>
+
+    {% endif %}
+</div>

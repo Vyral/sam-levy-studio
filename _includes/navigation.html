@@ -1,59 +1,98 @@
-<nav role="navigation" class="navbar navbar-fixed-top navbar-andross">
+<nav role="navigation" class="navbar navbar-fixed-top navbar-andross" data-spacing="{{ site.data.settings.images.navbar-logo-spacing | replace: ' ', '-' }}" {% if site.data.settings.images.navbar-logo-spacing == 'custom' %}style="--custom-spacing-value: {{ site.data.settings.images.navbar-logo-spacing-custom }}rem;"{% endif %}>
 	<div class="navbar-header">
-		<a href="/" class="navbar-brand visible-xs" data-target="#navbarCollapse"	data-toggle="collapse">
-			<img src="/img/nav-logo.png" class="nav-logo-small"></a>
-		<button type="button" data-target="#navbarCollapse"	data-toggle="collapse" class="navbar-toggle">
+		<a href="{{ site.baseurl }}/" class="navbar-brand visible-xs" data-target="#navbarCollapse"
+			data-toggle="collapse" aria-label="Home">
+			<img src="{{ site.baseurl }}{{ site.data.settings.images.navbar_logo_path }}" class="nav-logo-small"
+				alt="Home logo" loading="eager"></a>
+		<button type="button" data-target="#navbarCollapse" data-toggle="collapse" class="navbar-toggle"
+			onclick="toggleNav()">
 			<span class="sr-only">Toggle navigation</span>
-			<i class="fa fa-bars fa-2x"></i>
+			<i class="fa-solid fa-bars fa-2x"></i>
 		</button>
 	</div>
 
-	<a href="/"><img src="/img/nav-logo.png" class="nav-logo"></a>
- 	<div id="navbarCollapse" class="collapse navbar-collapse">
-		<ul class="nav navbar-nav navbar-left">
-			<li><a href="/">Home</a></li>
-			{% if site.data.settings.show_custom_links == true %}
-				{% for item in site.data.settings.custom_links %}
-      		<li><a href="{{ item.url}}">{{ item.title}}</a></li>
-    		{% endfor %}
-			{% endif %}
-			{% if site.data.settings.show_custom_links_new_tab == true %}
-				{% for item in site.data.settings.custom_links_new_tab %}
-					<li><a href="{{ item.url}}" target="_blank">{{ item.title}}</a></li>
-				{% endfor %}
-			{% endif %}
-			{% if site.data.settings.CTAs.first_CTA_URL != 'contact' and site.data.settings.CTAs.second_CTA_URL != 'contact' %}
-		<li><a href="/contact" id="contact">Contact</a></li>
+	<a href="{{ site.baseurl }}/" aria-label="Home" aria-label="Home"><img
+			src="{{ site.baseurl }}{{ site.data.settings.images.navbar_logo_path }}" class="nav-logo" alt="Home logo" loading="eager"></a>
+
+	<div id="mySidenav" class="sidenav">
+		<div class="close-button" onclick="toggleNav()" aria-label="Close">&times;</div>
+
+		<div class="sidenav-logo">
+			<a href="/" aria-label="Home">
+				<img src="{{ site.baseurl }}{{ site.data.settings.images.sidenav_logo_path }}" alt="Home logo">
+			</a>
+		</div>
+
+		<div class="call-button">
+			<a href="tel:{{site.data.settings.client.phone_e164}}" aria-label="Phone">
+				<!-- <img src="{{ site.baseurl }}/img/phone.svg" alt="Phone icon" /> -->
+				<i class="fa fa-phone"></i>
+				{{ site.data.settings.client.phone_display }}
+			</a>
+		</div>
+
+		<a href="{{ site.baseurl }}/" aria-label="Home">Home</a>
+
+		{% if site.data.settings.hero.show_sidenav_link %}
+		<a href="{{ site.data.settings.hero.button_link }}" aria-label="{{ site.data.settings.hero.button_text }}" target="_blank">{{
+			site.data.settings.hero.button_text }}</a>
 		{% endif %}
 
-		</ul>
-		<ul class="nav navbar-nav navbar-right">
-			{% if site.data.settings.CTAs.first_CTA_text and site.data.settings.CTAs.first_CTA_URL != null %}
-			<li>
-				{% if site.data.settings.CTAs.first_CTA_URL == '/homevalue/' %}
-				<a class="cta" href="{{site.data.settings.CTAs.first_CTA_URL}}">
-					{% elsif site.data.settings.CTAs.first_CTA_URL == 'contact' %}
-					<a class="cta" id="contact" href="contact">
-					{% else %}
-					<a class="cta" href="{{site.data.settings.CTAs.first_CTA_URL}}" target="_blank">
-					{% endif %}
-					{{site.data.settings.CTAs.first_CTA_text}}
-				</a>
-			</li>
-			{% endif %}
-			{% if site.data.settings.CTAs.second_CTA_text and site.data.settings.CTAs.second_CTA_URL != null %}
-			<li>
-				{% if site.data.settings.CTAs.second_CTA_URL == '/homesearch/' %}
-				<a class="cta" href="{{site.data.settings.CTAs.second_CTA_URL}}">
-					{% elsif site.data.settings.CTAs.second_CTA_URL == 'contact' %}
-					<a class="cta" id="contact" href="contact">
-					{% else %}
-				<a class="cta" href="{{site.data.settings.CTAs.second_CTA_URL}}" target="_blank">
-				{% endif %}
-					{{site.data.settings.CTAs.second_CTA_text}}
-				</a>
-			</li>
+
+		{% for item in site.data.settings.sidebar_CTAs %}
+		{% if item.show_sidenav_link %}
+		<a href="{{ site.baseurl }}{{ item.url }}" aria-label="{{ item.title }}" target="_blank">{{ item.title }}</a>
+		{% endif %}
+		{% endfor %}
+
+		{% if site.data.settings.about_me.show_sidenav_link %}
+			{% if site.data.settings.about_me.button.open_in_new_tab %}
+				{% assign target = "_blank" %}
+			{% else %}
+				{% assign target = "_self" %}
 			{% endif %}
 
-		</ul>
+		<a href="{{ site.baseurl }}{{ site.data.settings.about_me.button.link }}" aria-label="{{ site.data.settings.about_me.button.text }}" target="{{ target }}">{{ site.data.settings.about_me.button.text }}</a>
+		{% endif %}
+
+		{% if site.data.faqs.show_sidenav_link %}
+		<a href="{{ site.baseurl }}/faq" aria-label="Frequently Asked Questions">FAQ</a>
+		{% endif %}
+
+		{% for item in site.data.settings.CTAS %}
+		{% if item.show_sidenav_link %}
+		<a href="{{ site.baseurl }}{{ item.url }}" aria-label="{{ item.title }}" target="_blank">{{ item.title }}</a>
+		{% endif %}
+		{% endfor %}
+
+		{% for page in site.pages | sort: 'optional_custom_pages_sidenav_order' %}
+		{% if page.has_sidenav_link == true %}
+		<a href="{{ site.baseurl }}{{ page.url }}" aria-label="{{ page.title }}" target="_blank">{{ page.title }}</a>
+		{% endif %}
+		{% endfor %}
+
+		<div class="sidenav-contact-container">
+			<a class="ellipsis" href="mailto:{{site.data.settings.client.email}}" aria-label="Email">
+				<!-- <img src="{{ site.baseurl }}/img/envelope.svg" alt="Email icon" loading="eager" /> -->
+				{{ site.data.settings.client.email }}
+			</a>
+		</div>
+
+	</div>
+	<div id="myOverlay" class="nav-overlay"></div>
+
+
+	{% if site.data.settings.nav_USP_statement.text %}
+
+	<div class="nav-usp">
+		{{ site.data.settings.nav_USP_statement.text }}
+	</div>
+	<div class="nav-phone">
+		<a href="tel:{{site.data.settings.client.phone_e164}}" aria-label="Phone">
+			<i class="fa fa-phone"></i>
+			{{ site.data.settings.client.phone_display }}
+		</a>
+	</div>
+
+	{% endif %}
 </nav>

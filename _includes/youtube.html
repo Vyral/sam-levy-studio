@@ -1,1 +1,24 @@
-<iframe width="560" height="315" src="https://www.youtube.com/embed/{{page.youtube_code | remove: 'https://youtu.be/' | remove: 'https://www.youtube.com/watch?v='}}?rel=0" frameborder="0" allowfullscreen></iframe>
+{% comment %}
+  The post's YouTube video, at the top of the post ({% include youtube.html %} in the post).
+  - The post has a YouTube link: the video.
+  - No YouTube link (or one that isn't a video): the post's photo (youtube_alternate_image) in the video's place, same size.
+  - No photo either: the site's post cover, or else its share image, so the spot is never empty.
+  Reads youtu.be, watch?v=, shorts, embed and live links, with or without www, and drops extra ?si= / &t= parts.
+{% endcomment %}
+{%- assign youtube_id = page.youtube_code | default: "" | strip | remove: 'https://' | remove: 'http://' | remove: 'www.' | replace: 'm.youtube.com', 'youtube.com' | remove: 'youtube.com/watch?v=' | remove: 'youtube.com/shorts/' | remove: 'youtube.com/embed/' | remove: 'youtube.com/live/' | remove: 'youtu.be/' | split: '?' | first | default: "" | split: '&' | first | default: "" | split: '#' | first | default: "" | strip -%}
+{%- if youtube_id contains '/' or youtube_id contains ' ' or youtube_id.size < 6 -%}{%- assign youtube_id = "" -%}{%- endif -%}
+{%- assign post_photo = page.youtube_alternate_image | default: "" | strip -%}
+{%- if post_photo == "" -%}{%- assign post_photo = site.data.settings.images.post_cover | default: site.data.settings.share_image | default: "" | strip -%}{%- endif -%}
+{% if youtube_id != "" %}
+<div class="youtube-container">
+    <iframe title="Youtube video" loading="lazy" class="youtube" width="560" height="315"
+        src="https://www.youtube.com/embed/{{ youtube_id }}?rel=0"
+        frameborder="0" allowfullscreen></iframe>
+</div>
+{% elsif post_photo != "" %}
+<div class="youtube-container">
+    <img class="youtube youtube-photo" style="object-fit: cover;"
+        src="{% if post_photo contains '://' %}{{ post_photo }}{% else %}{{ site.baseurl }}{{ post_photo }}{% endif %}"
+        alt="{{ page.title | escape }}">
+</div>
+{% endif %}

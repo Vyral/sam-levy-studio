@@ -1,0 +1,23 @@
+{% comment %}
+  Bio page stat band. Driven by page.bio_stats in the page's front matter.
+  Renders nothing when the list is empty.
+{% endcomment %}
+
+{% if page.bio_stats.size > 0 %}
+<section class="bio-stats">
+  <div class="bio-stats-container">
+    {% for stat in page.bio_stats %}
+    <div class="bio-stat">
+      <span class="bio-stat-number">{{ stat.stat_value }}</span>
+      <span class="bio-stat-label">{{ stat.stat_label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+  {% comment %} A note that relies on [AS OF] is hidden while no date is set. {% endcomment %}
+  {% assign stats_note_undated = false %}
+  {% if page.bio_stats_note contains '[AS OF]' and as_of_month == '' %}{% assign stats_note_undated = true %}{% endif %}
+  {% if page.bio_stats_note and page.bio_stats_note != '' and stats_note_undated == false %}
+  <p class="bio-stats-note">{{ page.bio_stats_note | replace: as_of_from, as_of_to }}</p>
+  {% endif %}
+</section>
+{% endif %}

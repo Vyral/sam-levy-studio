@@ -1,0 +1,58 @@
+.faq-container-post
+    width: 100%
+    padding: 3rem
+    margin-bottom: 4rem
+
+    .faq-post
+        width: 100%
+        margin: 0 auto
+        padding: 2rem 
+
+        .faq-item-post 
+            border-bottom: 1px solid #ddd
+            padding: 15px 0
+            // border: 2px solid $button-background
+        
+        .faq-item-post h3
+            font-family: $blogfont
+            font-size: 2rem
+            margin-bottom: 10px
+            font-weight: 600
+            cursor: pointer
+            line-height: 1.25
+            letter-spacing: -.1rem
+        
+        .faq-item-post p
+            display: none
+            margin: 0
+        
+        .faq-item-post.active p
+            display: block
+
+        .faq-item-post a
+            color: inherit
+            text-decoration: underline
+            text-underline-offset: 2px
+
+            &:hover,
+            &:focus
+                text-decoration: none
+        
+// The section heading is an H2 (the post title is the only H1). Article H2s are
+// smaller by default, so keep it the same size as the post title it matches.
+.post-content .faq-container-post .faq-post-heading
+    font-size: 3rem
+
+@media (max-width: 775px)
+    .post-content .faq-container-post .faq-post-heading
+        font-size: 3.1rem
+
+@media (max-width: 1280px)
+    .faq-container-post
+        .faq-post
+            width: 80%
+
+@media (max-width: 430px)
+    .faq-container-post
+        .faq-post
+            width: 100%

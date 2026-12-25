@@ -28,6 +28,29 @@ client:
   phone2_type:
   email: sam@thebrokery.com
   url: https://samlevyhomes.com
+  job_title:
+  stats_as_of:
+  featured_talk:
+    title:
+    url:
+  city: null
+  state: null
+  zip: null
+  latitude: null
+  longitude: null
+  phone_display: '602-501-9352'
+  phone_e164: '+16025019352'
+  socials:
+    facebook: 'https://www.facebook.com/SamLevyRealtor/'
+    instagram: 'https://www.instagram.com/samlevyrealtor/'
+    instagram_business:
+    youtube:
+    linkedin: 'https://www.linkedin.com/in/sam-levy-67353857'
+    linkedin_personal:
+    tiktok:
+    x:
+    google_my_business:
+    zillow: 'https://www.zillow.com/profile/samlevy2045/'
 
 CTAs:
   first_CTA_text: Home Valuation
@@ -83,6 +106,13 @@ podcast:
   description: 'If you are looking to buy or sell a home, get all the information and the latest updates, tips, and tricks from The Brokery - your professional Phoenix Real Estate Agents.'
   keywords: 'Real Estate for sale, Real Estate agents, top real estate agents, local real estate agents, find a real estate agent, houses for sale in Phoenix, home selling tips, home for sale, home buying, home buying process, property finder, property search, property, real estate market, estate agent, realestate, real estate listings, buying a house, homes for sale, mls, home buyer'
   author: 'Sam Levy'
+  author_email: 'sam@thebrokery.com'
+  apple_podcast_link:
+  client_website_URL: 'https://blog.samlevyrealestate.com'
+  host:
+    image:
+    first_name: 'Sam'
+    last_name: 'Levy'
 
 images:
   client_headshot_path: /img/headshot.jpg
@@ -94,6 +124,15 @@ images:
   post_cover: /img/cover.jpg
   post_cta_image: /img/home-value.jpg
   post_cta_image2: /img/home-search.jpg
+  navbar_logo_path: '/img/logo.png'
+  sidenav_logo_path: '/img/logo.png'
+  footer_logo_path: '/img/logo.png'
+  navbar-logo-width: 129
+  navbar-logo-spacing: tight
+  navbar-logo-spacing-custom: 5
+  desktop-sidenav-logo-width: 200
+  mobile-sidenav-logo-width: 125
+  footer-logo-width: 250
 
 site_colors:
   brand_color: '#4ab9d4'
@@ -101,6 +140,10 @@ site_colors:
   theme_text_color: '#5d9bd3'
   main_body_color: '#ffffff'
   main_body_text_color: '#353535'
+  nav_color: '#0c0c0c'
+  nav_font_color: '#ffffff'
+  sidenav_color: '#0c0c0c'
+  sidenav_font_color: '#ffffff'
 
 header_shadow:
   h_shadow: 0px
@@ -118,3 +161,805 @@ buttons:
   secondary_button_border_color: '#ffffff'
   secondary_button_background_color: 'rgba(0, 0, 0, 0)'
   secondary_button_text_color: '#ffffff'
+  button_hover_border_color: '#000000'
+  button_hover_background_color: '#000000'
+  button_hover_text_color: '#ffffff'
+  light_button_border_color: '#000000'
+  light_button_background_color: '#000000'
+  light_button_text_color: '#ffffff'
+  light_button_hover_border_color: '#000000'
+  light_button_hover_background_color: '#000000'
+  light_button_hover_text_color: '#ffffff'
+  scroll_to_top_button_background_color: '#000000'
+  scroll_to_top_button_border_color: '#000000'
+  scroll_to_top_button_arrow_color: '#ffffff'
+  transition: all 0.3s ease
+keywords:
+share_image: /img/share-image.jpg
+REQUIRED_bottom_mobile:
+  background_color: '#011f47'
+  cta_background_color: '#ffffff'
+  button_color: '#0c0c0c'
+  font_color: '#ffffff'
+  CTAs:
+    cta_1_text: 'Home Valuation'
+    cta_1_link: 'http://www.centralphoenixappraisal.com/'
+    cta_2_text: 'Home Search'
+    cta_2_link: 'https://samlevy.thebrokery.com/properties-list-2/'
+CTAS:
+  - title: YouTube Channel
+    url: '#'
+    show_sidenav_link: false
+    show_footer_link: false
+    add_button_to_hero: false
+  - title: Facebook
+    url: '#'
+    show_sidenav_link: false
+    show_footer_link: false
+    add_button_to_hero: false
+  - title: About Us
+    url: '#'
+    show_sidenav_link: false
+    show_footer_link: false
+    add_button_to_hero: false
+  - title: Reviews
+    url: '#'
+    show_sidenav_link: false
+    show_footer_link: false
+    add_button_to_hero: false
+sidebar_CTAs:
+  - title: 'What’s Your Phoenix Home Worth?'
+    video:
+      enabled: false
+      path: /uploads/CTA2.mp4
+    image: '/img/cta-images/001.jpg'
+    text: 'Are you thinking of selling your home or interested in learning about home prices in your neighborhood? We can help you.'
+    button_text: 'Free Home Value Report'
+    url: 'http://www.centralphoenixappraisal.com/'
+    open_in_new_tab: true
+    show_sidenav_link: true
+    show_footer_link: true
+    add_button_to_hero: false
+  - title: 'Looking for a Phoenix Home?'
+    video:
+      enabled: false
+      path: /uploads/CTA3.mp4
+    image: '/img/cta-images/002.jpg'
+    text: 'Search the entire MLS for your Phoenix home.'
+    button_text: 'Search the MLS'
+    url: 'https://samlevy.thebrokery.com/properties-list-2/'
+    open_in_new_tab: true
+    show_sidenav_link: true
+    show_footer_link: true
+    add_button_to_hero: false
+sidebar_ads:
+  settings:
+    ads_enabled: false
+    border_thickness: 3
+    subtext: Sponsored
+    ad_subtext_bg_color: '#e7bc25'
+    ad_subtext_font_color: '#ffffff'
+  ads:
+    - title: 'Sample Ad #1'
+      video:
+        enabled: false
+        path: /uploads/CTA2.mp4
+      image: /img/ad1.jpg
+      text: >-
+        You have under 160 characters to explain exactly what someone will get
+        when they take your call to an action.
+      button_text: CTA Button
+      url: '#'
+nav_USP_statement:
+  text: null
+hero:
+  video:
+    enabled: false
+    path: /uploads/houses-video.mp4
+    use_overlay: true
+    overlay-intensity: 0.5
+  hero_image: '/img/background.jpg'
+  use_overlay: true
+  overlay-intensity: 0.5
+  hero_tabs:
+    enabled: false
+    tabs:
+      - title: 'Call to Action #1'
+        headline: A Benefit-Driven Headlines Goes Here
+        subheadline: Write a sentence about what they will get from you.
+        button_text: 'CTA Button #1'
+        button_link: '#'
+      - title: 'Call to Action #2'
+        headline: Tell Them The Benefit of Your Offer
+        subheadline: Write a sentence about what they will get from you.
+        button_text: 'CTA Button #2'
+        button_link: '#'
+      - title: 'Call to Action #3'
+        headline: Capture Their Attention With a Headline
+        subheadline: Write a sentence about what they will get from you.
+        button_text: 'CTA Button #3'
+        button_link: '#'
+      - title: 'Call to Action #4'
+        headline: Give Them a Great Reason to Respond
+        subheadline: Write a sentence about what they will get from you.
+        button_text: 'CTA Button #4'
+        button_link: '#'
+  header: 'Phoenix Real Estate Video Blog'
+  header_color: '#ffffff'
+  subheader: 'Our mission at The Brokery is to be your best resource for Phoenix real estate advice. Whether you are a buyer, seller, or investor, our team of professionals can answer any questions you might have about real estate. If you are looking to buy or sell a home, you can get all the information and the latest updates, tips, and tricks from The Brokery, your professional Phoenix Real Estate Agents.'
+  subheader_color: '#ffffff'
+  button_text: 'Home Valuation'
+  button_link: 'http://www.centralphoenixappraisal.com/'
+  open_in_new_tab: true
+  show_sidenav_link: true
+  show_footer_link: true
+  add_button_to_hero: false
+5star_reviews:
+  enabled: false
+  excerpts:
+    - text: >-
+        ...a few words here from a Google or Facebook review from a happy
+        customer.
+      name: John Doe
+    - text: >-
+        ...a few words here from a Google or Facebook review from a happy
+        customer.
+      name: John Doe
+    - text: >-
+        ...a few words here from a Google or Facebook review from a happy
+        customer.
+      name: John Doe
+    - text: >-
+        ...a few words here from a Google or Facebook review from a happy
+        customer.
+      name: John Doe
+blog:
+  CTA_main_box:
+    sync_with_CTA_1: true
+    custom_markdown: >
+      **Primary Call to Action Here.** There is where you can explain your
+      primary call to action again so they see it when the website loads on
+      mobile.
+    custom_link:
+      title: Click Call To Action
+      url: '#'
+  author:
+    name: 'Sam Levy'
+    name_link: /about
+    image: '/img/headshot.jpg'
+    bio:
+  learn_more_box:
+    enabled: true
+    headline:
+    markdown:
+    show_faq_link: true
+  CTA_content_box:
+    sync_with_CTAs: true
+    title_markdown: |
+      **Want to work with us?** Here are some ways to get involved.
+    items:
+      - title: How Much Is My Home Worth?
+        url: '#'
+        markdown: >-
+          **Call to Action #1** is where you can explain what someone will get
+          when they click the call to action button.
+      - title: Latest Housing Market Insights
+        url: '#'
+        markdown: >-
+          **Call to Action #2** is where you can explain what someone will get
+          when they click the call to action button. a house.
+      - title: Get a Cash Offer Now
+        url: '#'
+        markdown: >-
+          **Call to Action #3** is where you can explain what someone will get
+          when they click the call to action button.
+about_me:
+  enabled: true
+  text_color: '#000000'
+  background_image:
+    enabled: true
+    image: /img/about-me-bg-placeholder.jpg
+    overlay_color: rgba(255, 255, 255, 0.9)
+  background_color: '#ffffff'
+  headline: 'Hello! I''m Sam!'
+  subheadline: 'The Brokery'
+  markdown: |-
+    I see myself as a public servant. Being able to help people with their real estate needs is a passion of mine! When we work together, I can promise that I will do everything possible to make the purchase or sale of your home as easy and pleasant as possible. When problems arise, we will make sure they get taken care of. When you have a question or concern, call me and I'll make sure you feel at ease. I look at my clients as family, and I would never treat a family member with anything but the absolute best service.
+
+    Being a native Phoenician, I've seen different parts of the city grow and develop. When I was growing up in Central Phoenix, 7th Street, or "Restaurant Row" as it's now called, had almost no restaurants! Seeing growth like this has allowed me to develop a keen eye for up and coming areas. Furthermore, being born and raised here has allotted me the opportunity to know every part of the city like the back of my hand! I often know good schools, and ALWAYS know good restaurants in certain areas (eating is my favorite hobby).
+  plain_text_for_LLM: 'I see myself as a public servant. Being able to help people with their real estate needs is a passion of mine! When we work together, I can promise that I will do everything possible to make the purchase or sale of your home as easy and pleasant as possible. When problems arise, we will make sure they get taken care of. When you have a question or concern, call me and I''ll make sure you feel at ease. I look at my clients as family, and I would never treat a family member with anything but the absolute best service. Being a native Phoenician, I''ve seen different parts of the city grow and develop. When I was growing up in Central Phoenix, 7th Street, or "Restaurant Row" as it''s now called, had almost no restaurants! Seeing growth like this has allowed me to develop a keen eye for up and coming areas. Furthermore, being born and raised here has allotted me the opportunity to know every part of the city like the back of my hand! I often know good schools, and ALWAYS know good restaurants in certain areas (eating is my favorite hobby).'
+  button:
+    text: 'Home Valuation'
+    link: 'http://www.centralphoenixappraisal.com/'
+    open_in_new_tab: true
+  image:
+    path: '/img/headshot.jpg'
+    alt: 'Sam Levy'
+    align: end
+  show_sidenav_link: false
+  show_footer_link: false
+about:
+  enabled: false
+  text_align: left
+  background_image:
+    enabled: true
+    image: /img/stone-wall.jpg
+    overlay_color: rgba(0, 0, 0, 0.8)
+  background_color: '#000000'
+  headline: Why Hire Us Headline
+  subheadline: Explain what you do in 1 short sentence
+  video:
+    enabled: true
+    youtube_code: NpEaa2P7qZI
+    path: ''
+  image:
+    enabled: false
+    path: /img/placeholder-video.jpg
+    width: 800
+  markdown: >-
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam in massa id
+    sem tincidunt tempor. Nunc porttitor neque convallis, pulvinar sapien sit
+    amet, interdum velit. Sed commodo eros mi, nec finibus dui dapibus ac. In
+    lobortis elit a nisl vulputate vulputate. Morbi aliquam consequat sapien
+    imperdiet pellentesque. Cras ac cursus erat. Ut non quam imperdiet, gravida
+    nisl ac, ultricies nulla. Duis pulvinar placerat mauris in iaculis. Nulla
+    nunc velit, ullamcorper ut egestas sit amet, sodales quis tortor. Nunc
+    commodo ornare commodo. In hac habitasse platea dictumst. Pellentesque
+    maximus vel elit at imperdiet. Vivamus quis bibendum metus. Curabitur ac
+    nulla quam. Donec felis nunc, interdum a turpis id, placerat vulputate
+    ipsum. Sed eu lectus tempus, congue nisl a, scelerisque dui. Praesent sed
+    elit a elit dapibus aliquam. Sed vulputate, ex quis fringilla suscipit, urna
+    nunc convallis magna.
+
+
+    1. List item.
+
+    2. List item.
+
+    3. List item.
+
+    4. List item.
+
+    5. List item.
+
+
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam in massa id
+    sem tincidunt tempor. Nunc porttitor neque convallis, pulvinar sapien sit
+    amet, interdum velit. Sed commodo eros mi, nec finibus dui dapibus ac. In
+    lobortis elit a nisl vulputate vulputate. Morbi aliquam consequat sapien
+    imperdiet pellentesque. Cras ac cursus erat. Ut non quam imperdiet, gravida
+    nisl ac, ultricies nulla. Duis pulvinar placerat mauris in iaculis. Nulla
+    nunc velit, ullamcorper ut egestas sit amet, sodales quis tortor.
+benefits_section:
+  enabled: false
+  background_color: white
+  font_color: '#212121'
+  header: Main Benefit Statement Goes Here
+  subheader: Repeat what makes you unique to customers here in this subheadline
+  benefit_1: A top benefit of your service goes here
+  benefit_2: A top benefit of your service goes here
+  benefit_3: A top benefit of your service goes here
+  benefit_4: A top benefit of your service goes here
+  icon_image: /img/checkmark.png
+  svg_icon_color: gray
+testimonials:
+  enabled: false
+  header_text: Client Testimonials
+  background_color_1: '#f2f2f2'
+  background_color_2: white
+  font_color: '#000000'
+  photo_style: classic
+  quotes:
+    - text: >-
+        "You'll put a client testimonial here of one of your best customers that
+        shares the problem they had before they hired you and the benefits of
+        you solving it."
+      name: John Doe
+      video:
+        enabled: true
+        path: /uploads/testimonial-1.mp4
+        upload_date: 2025-01-01 00:00:00
+      image: /img/16x9-placeholder.png
+      link: '#'
+    - text: >-
+        "You'll put a client testimonial here of one of your best customers that
+        shares the problem they had before they hired you and the benefits of
+        you solving it."
+      name: John Doe
+      video:
+        enabled: true
+        path: /uploads/testimonial-2.mp4
+        upload_date: 2025-01-01 00:00:00
+      image: /img/16x9-placeholder.png
+      link: '#'
+    - text: >-
+        "You'll put a client testimonial here of one of your best customers that
+        shares the problem they had before they hired you and the benefits of
+        you solving it."
+      name: John Doe
+      video:
+        enabled: true
+        path: /uploads/testimonial-3.mp4
+        upload_date: 2025-01-01 00:00:00
+      image: /img/16x9-placeholder.png
+      link: '#'
+photo_wall:
+  enabled: false
+  gap_size: 11
+  images:
+    - path: /img/photo-wall/photo-wall-1.jpg
+      alt: Photo Wall Image 1
+    - path: /img/photo-wall/photo-wall-2.jpg
+      alt: Photo Wall Image 2
+    - path: /img/photo-wall/photo-wall-3.jpg
+      alt: Photo Wall Image 3
+    - path: /img/photo-wall/photo-wall-4.jpg
+      alt: Photo Wall Image 4
+    - path: /img/photo-wall/photo-wall-5.jpg
+      alt: Photo Wall Image 5
+    - path: /img/photo-wall/photo-wall-6.jpg
+      alt: Photo Wall Image 6
+    - path: /img/photo-wall/photo-wall-7.jpg
+      alt: Photo Wall Image 7
+    - path: /img/photo-wall/photo-wall-8.jpg
+      alt: Photo Wall Image 8
+    - path: /img/photo-wall/photo-wall-9.jpg
+      alt: Photo Wall Image 9
+    - path: /img/photo-wall/photo-wall-10.jpg
+      alt: Photo Wall Image 10
+    - path: /img/photo-wall/photo-wall-11.jpg
+      alt: Photo Wall Image 11
+    - path: /img/photo-wall/photo-wall-12.jpg
+      alt: Photo Wall Image 12
+    - path: /img/photo-wall/photo-wall-13.jpg
+      alt: Photo Wall Image 13
+    - path: /img/photo-wall/photo-wall-14.jpg
+      alt: Photo Wall Image 14
+    - path: /img/photo-wall/photo-wall-15.jpg
+      alt: Photo Wall Image 15
+    - path: /img/photo-wall/photo-wall-16.jpg
+      alt: Photo Wall Image 16
+    - path: /img/photo-wall/photo-wall-17.jpg
+      alt: Photo Wall Image 17
+    - path: /img/photo-wall/photo-wall-18.jpg
+      alt: Photo Wall Image 18
+    - path: /img/photo-wall/photo-wall-19.jpg
+      alt: Photo Wall Image 19
+    - path: /img/photo-wall/photo-wall-20.jpg
+      alt: Photo Wall Image 20
+    - path: /img/photo-wall/photo-wall-21.jpg
+      alt: Photo Wall Image 21
+    - path: /img/photo-wall/photo-wall-22.jpg
+      alt: Photo Wall Image 22
+    - path: /img/photo-wall/photo-wall-23.jpg
+      alt: Photo Wall Image 23
+    - path: /img/photo-wall/photo-wall-24.jpg
+      alt: Photo Wall Image 24
+    - path: /img/photo-wall/photo-wall-25.jpg
+      alt: Photo Wall Image 25
+    - path: /img/photo-wall/photo-wall-26.jpg
+      alt: Photo Wall Image 26
+    - path: /img/photo-wall/photo-wall-27.jpg
+      alt: Photo Wall Image 27
+fonts:
+  header_font: Roboto
+  body_font: Roboto
+  blog_font: Gelasio
+sidenav:
+  transparency: 0.96
+footer:
+  background_color: '#0c0c0c'
+  font_color: '#fff'
+  socials:
+    - icon: /img/icons/youtube.png
+      url:
+    - icon: /img/icons/facebook.png
+      url: 'https://www.facebook.com/SamLevyRealtor/'
+    - icon: /img/icons/linkedin.png
+      url: 'https://www.linkedin.com/in/sam-levy-67353857'
+    - icon: /img/icons/instagram.png
+      url: 'https://www.instagram.com/samlevyrealtor/'
+    - icon: /img/icons/tiktok.png
+      url:
+    - icon: /img/icons/twitter.png
+      url:
+    - icon: /img/icons/gmb.png
+      url:
+  custom_policies:
+    REQUIRED_client_info:
+      company_name: 'The Brokery'
+      company_full_website: 'https://samlevyhomes.com'
+      company_legal_email: 'sam@thebrokery.com'
+      street: 12345 Main St.
+      zip: 44087-2664
+      city: Twinsburg
+      state: Ohio
+      country: United States
+    privacy:
+      enabled: true
+      title: Privacy Policy
+      url: /privacy-policy
+    terms:
+      enabled: true
+      title: Terms and Conditions
+      url: /terms-and-conditions
+  client_policies:
+    - enabled: false
+      title: Privacy Policy
+      url: /test-url
+    - enabled: false
+      title: Terms of Use
+      url: /test-url
+favicons:
+  android-chrome-192x192.png: /android-chrome-192x192.png
+  android-chrome-512x512.png: /android-chrome-512x512.png
+  apple-touch-icon.png: /apple-touch-icon.png
+  browserconfig.xml: /browserconfig.xml
+  favicon-16x16.png: /favicon-16x16.png
+  favicon-32x32.png: /favicon-32x32.png
+  favicon.ico: /favicon.ico
+  mstile-150x150.png: /mstile-150x150.png
+  site.webmanifest: /site.webmanifest
+fb-admins:
+code:
+  meta_pixel_code:
+typography:
+  hero:
+    headline:
+      font_size: 4.8
+      line_height: 1.3
+      font_weight: 500
+      letter_spacing: 0
+    subheadline:
+      font_size: 2.4
+      line_height: 1.5
+      font_weight: 400
+      letter_spacing: 0
+_inputs:
+  font_choices:
+    - Roboto
+    - Gelasio
+    - Playfair Display
+    - Open Sans
+    - Merriweather
+    - Lato
+    - Inter
+    - Montserrat
+    - Poppins
+  images.navbar-logo-spacing:
+    type: select
+    options:
+      values:
+        - tight
+        - loose
+        - very loose
+        - custom
+    comment: Choose the spacing level for navbar (tight is default)
+  images.navbar-logo-spacing-custom:
+    type: number
+    comment: >-
+      Custom spacing (0.0 - 5.0) value in 'rem' units. NOTE: Navbar logo spacing
+      must be set to 'custom'
+    options:
+      step: 0.1
+      min: 0
+      max: 5
+  client.brokerage:
+    type: text
+    comment: >-
+      The brokerage the client works under, e.g. "Royal LePage". Shown in the
+      footer after the company name. Leave empty to hide it.
+  client.license_number:
+    type: text
+  client.phone_display:
+    type: text
+    comment: (925) 555-1234
+  client.phone_e164:
+    type: text
+    comment: '+19255551234'
+  podcast.apple_podcast_link:
+    comment: >-
+      Full URL. Example:
+      https://podcasts.apple.com/us/podcast/account-name-podcast/id1772323308
+  podcast.host:
+    comment: This currently does not affect /itunes.xml
+  podcast.client_website_URL:
+    comment: >-
+      Full website URL - do not end with a slash. Also set the same address as
+      url in _config.yml, or the sitemap links will be incomplete.
+  client.stats_as_of:
+    type: date
+    label: Figures as of
+    comment: >-
+      The date the sales, reviews and team-size figures were last checked.
+      Shown as "as of Month Year" wherever [AS OF] appears on the About page
+      and FAQ. Update it by hand each time you refresh the numbers; leave it
+      empty to hide the stamps.
+  client.job_title:
+    comment: >-
+      The client's role, e.g. "Broker and Owner". Used in the hidden profile
+      search engines and AI tools read.
+  client.featured_talk:
+    comment: Optional. A talk or keynote video (e.g. a TEDx talk) to list on the client's profile.
+  client.socials.instagram:
+    comment: The client's own (personal) Instagram. Put the company account in instagram_business.
+  client.socials.instagram_business:
+    comment: Optional. The company's Instagram, if separate from the client's own.
+  client.socials.linkedin:
+    comment: The company LinkedIn page. Put the client's own profile in linkedin_personal.
+  client.socials.linkedin_personal:
+    comment: Optional. The client's own LinkedIn profile (linkedin.com/in/...).
+  client.latitude:
+    comment: Office map position, e.g. 35.7698 (north of the equator is positive).
+  client.longitude:
+    comment: >-
+      Office map position. Everywhere in the U.S. this is NEGATIVE, e.g.
+      -78.7816. Without the minus sign the pin lands in Asia.
+  podcast.category:
+    type: select
+    options:
+      values:
+        - Arts
+        - Business
+        - Comedy
+        - Education
+        - Fiction
+        - Government
+        - History
+        - Health & Fitness
+        - Kids & Family
+        - Leisure
+        - Music
+        - News
+        - Religion & Spirituality
+        - Science
+        - Society & Culture
+        - Sports
+        - Technology
+        - True Crime
+        - TV & Film
+  podcast.host.image:
+    type: file
+    comment: >-
+      NOTE: STRICT GUIDELINES APPLY. See
+      https://podcasters.apple.com/support/847-hosts-and-guests
+  podcast.description:
+    type: textarea
+    comment: >-
+      Recomended length is between 600-900 characters, with a max size of 4000
+      characters.
+  podcast.image:
+    type: file
+    comment: >-
+      JPG or PNG, minimum dimensions of 1400 x 1400, max of 3000 x 3000. File
+      size must be under 500 KB.
+  REQUIRED_bottom_mobile:
+    comment: REQUIRED. This must be filled out.
+  footer.custom_policies.REQUIRED_client_info:
+    comment: REQUIRED if using custom policies.
+  sidenav.transparency:
+    comment: 0.0 - 1.0 (0.96 default, 1.0 for solid color/no transparency)
+  fb-admins:
+    comment: (Optional) Facebook Admin ID
+  about_me.image:
+    comment: 650px height with transparent background works best.
+  testimonials.photo_style:
+    comment: >-
+      How the testimonial photos look: classic (wide, white frame), circle (round with a brand-color ring),
+      offset (square with a brand-color block behind it), corners (square with brand-color corner trims),
+      arch (tall with a rounded top). Videos keep their own frame.
+    type: select
+    options:
+      values:
+        - classic
+        - circle
+        - offset
+        - corners
+        - arch
+  about_me.image.align:
+    comment: '''end'' = bottom of the section (default)'
+    type: select
+    options:
+      values:
+        - center
+        - end
+  about_me.background_image.overlay_color:
+    comment: Overlay color & opacity (0.0 - 1.0)
+    type: color
+    options:
+      format: rgb
+      alpha: true
+  about_me.background_color:
+    comment: If no background image is set, this color will be used.
+  about_me.plain_text_for_LLM:
+    type: textarea
+    options:
+      rows: 4
+  about.background_image.image:
+    type: file
+    comment: Background image for About Us section
+  about.background_image.overlay_color:
+    comment: Overlay color & opacity (0.0 - 1.0)
+    type: color
+    options:
+      format: rgb
+      alpha: true
+  about.image.file:
+    type: file
+  about.text_align:
+    type: select
+    options:
+      values:
+        - left
+        - center
+        - right
+  footer.socials:
+    comment: Leave the URL blank to hide that specific social network
+  code.meta_pixel_code:
+    type: textarea
+    comment: (Optional) Paste your pixel code here
+  favicons:
+    comment: >-
+      Place all resulting files from realfavicongenerator.net here (use high res
+      square image)
+  favicons.android-chrome-192x192.png:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.android-chrome-512x512.png:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.apple-touch-icon.png:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.browserconfig.xml:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.favicon-16x16.png:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.favicon-32x32.png:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.favicon.ico:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.mstile-150x150.png:
+    type: file
+    options:
+      uploads_dir: /
+  favicons.site.webmanifest:
+    type: file
+    options:
+      uploads_dir: /
+  hero.hero_tabs.tabs:
+    comment: 4 tabs max.
+  photo_wall.images:
+    comment: >-
+      Resize to 1500px or smaller, and run images through tinypng.com before
+      uploading for website performance.
+  blog.learn_more_box:
+    label: Learn more box (end of every post)
+    comment: >-
+      A short box after Watch More on every post that links to the About and
+      FAQ pages, so readers and AI tools connect each post back to the client.
+  blog.learn_more_box.enabled:
+    type: switch
+    label: Show the Learn more box
+  blog.learn_more_box.headline:
+    type: text
+    comment: Optional. Leave blank for "Learn more about [client name]".
+  blog.learn_more_box.markdown:
+    type: markdown
+    label: Custom text
+    comment: >-
+      Optional. Leave blank to use the default sentence, which names the client,
+      brand and market and links to the About and FAQ pages.
+  blog.learn_more_box.show_faq_link:
+    type: switch
+    label: Include the FAQ link
+    comment: Only used with the default sentence, and only when the FAQ section is on.
+  blog.author.name_link:
+    label: Author name link
+    comment: >-
+      Where the author's name on each post links to. Keep /about so readers and
+      AI tools connect every post to the About page.
+  blog.CTA_main_box.sync_with_CTA_1:
+    comment: >-
+      By default, this section will sync with the first CTA in the settings
+      file. Custom will not work if sync is enabled.
+  blog.CTA_main_box.custom_markdown:
+    comment: This will only appear if sync is disabled.
+  blog.CTA_main_box.custom_link:
+    comment: This will only appear if sync is disabled.
+  blog.CTA_content_box.sync_with_CTAs:
+    comment: >-
+      By default, this section will sync with the CTAs in the settings file.
+      Custom items and title will not appear if sync is enabled.
+  blog.CTA_content_box.title_markdown:
+    comment: This will only appear if sync is disabled.
+  blog.CTA_content_box.items:
+    comment: These will only appear if sync is disabled.
+  fonts.header_font:
+    type: select
+    options:
+      values:
+        - Roboto
+        - Gelasio
+        - Playfair Display
+        - Open Sans
+        - Merriweather
+        - Lato
+        - Inter
+        - Montserrat
+        - Poppins
+  fonts.body_font:
+    type: select
+    options:
+      values:
+        - Roboto
+        - Gelasio
+        - Playfair Display
+        - Open Sans
+        - Merriweather
+        - Lato
+        - Inter
+        - Montserrat
+        - Poppins
+  fonts.blog_font:
+    type: select
+    options:
+      values:
+        - Roboto
+        - Gelasio
+        - Playfair Display
+        - Open Sans
+        - Merriweather
+        - Lato
+        - Inter
+        - Montserrat
+        - Poppins
+  typography.hero:
+    label: Hero
+    type: object
+    comment: >-
+      These settings only affect the desktop version of the hero headline and
+      subheadline.
+  typography.hero.headline.font_size:
+    label: Hero Headline Font Size
+    type: number
+    comment: 'Default: 4.8rem'
+  typography.hero.headline.line_height:
+    label: Hero Headline Line Height
+    type: number
+    comment: 'Default: 1.3'
+  typography.hero.headline.font_weight:
+    label: Hero Headline Font Weight
+    type: number
+    comment: 'Default: 500'
+  typography.hero.headline.letter_spacing:
+    label: Hero Headline Letter Spacing
+    type: number
+    comment: 'Default: 0'
+  typography.hero.subheadline.font_size:
+    label: Hero Subheadline Font Size
+    type: number
+    comment: 'Default: 2.4rem'
+  typography.hero.subheadline.line_height:
+    label: Hero Subheadline Line Height
+    type: number
+    comment: 'Default: 1.5'
+  typography.hero.subheadline.font_weight:
+    label: Hero Subheadline Font Weight
+    type: number
+    comment: 'Default: 400'
+  typography.hero.subheadline.letter_spacing:
+    label: Hero Subheadline Letter Spacing
+    type: number
+    comment: 'Default: 0'

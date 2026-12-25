@@ -4,6 +4,7 @@
 	padding: 0
 	margin: 0
 	+shadow
+
 	.container-fluid
 		padding: 0
 		.nav, .navbar-nav
@@ -15,22 +16,107 @@
 				width: 24%
 				text-align: center
 				margin: 0
-				padding-top: 2px
-				padding-bottom: 2px
+				padding-top: 0.2rem
+				padding-bottom: 0.2rem
 				a
 					color: #fff
 					margin: 0
 					line-height: 0
+					padding: 0.5rem
 
 					img
-						height: 20px
+						height: 3rem
 
 					i
-						margin-bottom: -20px
+						margin-bottom: -2rem
 						position: absolute
-						font-size: 30px
+						font-size: 3rem
+
 .navbar-andross-bottom .container-fluid
 	margin: 0
-@media (max-width: 767px)
-	.footer
-		margin-bottom: 50px
+
+.bottom-cta
+	display: none
+	position: fixed
+	width: 100%
+	bottom: 0
+	z-index: 100
+	background-color: $bottom-mobile-cta-background-color
+	padding: 1rem
+	
+	&.closed	
+		display: none
+
+	.close-button
+		position: absolute
+		display: flex
+		background: $bottom-mobile-cta-background-color
+		color: $bottom-mobile-button-color
+		height: 3.5rem
+		width: 3.4rem
+		top: -3.5rem
+		right: 0
+		font-size: 2.25rem
+		align-items: center
+		justify-content: center
+		cursor: pointer
+		border-radius: 1rem 0 0 0
+
+	.bottom-cta-container
+		display: flex
+		gap: 1rem
+
+		a.phone-container
+			width: 35%
+			margin: 0
+			display: flex
+			padding: 0
+			justify-content: center
+			flex-direction: column
+			aspect-ratio: 10/10
+			background: $bottom-mobile-cta-background-color
+			gap: 0.5rem
+			border: 1px solid $bottom-mobile-button-color
+
+			&:hover
+				background: bottom-mobile-cta-background-color
+
+			p
+				font-size: 6vw
+				color: $bottom-mobile-button-color
+				font-weight: 300
+				margin: 0 auto
+				padding: 0
+
+			i
+				font-size: 13vw
+				margin: 0 auto
+				color: $bottom-mobile-button-color
+
+		.cta-container
+			display: flex
+			flex-direction: column
+			width: 65%
+			gap: 1rem
+
+			a.cta
+				display: flex
+				text-transform: none !important
+				justify-content: center
+				align-items: center
+				height: 100%
+				background: $bottom-mobile-button-color
+
+				&:hover
+					background: $bottom-mobile-button-color
+
+				p
+					margin: 0
+					padding: 0
+					font-size: 5vw
+					color: $bottom-mobile-font-color
+					font-weight: 300
+
+@media (max-width: 480px)
+	.bottom-cta
+		display: block

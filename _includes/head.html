@@ -1,57 +1,428 @@
 <head>
-	<link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" crossorigin="anonymous">
-	  <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
-		<meta charset="utf-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-	<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <link crossorigin="anonymous" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+    integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u" rel="stylesheet">
 
-  <title>{% if page.title %}{{ page.title | escape }}{% else %}{{ site.data.settings.title | escape | replace: '-- MARKET --', site.data.settings.client.market | replace: '-- CLIENT NAME --', site.data.settings.client.name }}{% endif %}</title>
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.data.settings.description | replace: '-- MARKET --', site.data.settings.client.market | replace: '-- CLIENT BRAND --', site.data.settings.client.brand }}
-	{% endif %}">
+  <!-- FONTS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"> 
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    
+  {% assign header = site.data.settings.fonts.header_font | strip | uri_escape %}
+  {% assign body   = site.data.settings.fonts.body_font   | strip | uri_escape %}
+  {% assign blog   = site.data.settings.fonts.blog_font   | strip | uri_escape %}
+    
+  {% if header != body %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ blog }}:wght@400;700&amp;family={{ header }}:ital,wght@0,100;0,300;0,400;0,500;0,700;1,100;1,300;1,400;1,500;1,700&amp;family={{ body }}:ital,wght@0,100;0,300;0,400;0,500;0,700;1,100;1,300;1,400;1,500;1,700&amp;display=swap">
+  {% else %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{ blog }}:wght@400;700&amp;family={{ header }}:ital,wght@0,100;0,300;0,400;0,500;0,700;1,100;1,300;1,400;1,500;1,700&amp;display=swap">
+  {% endif %}
 
-  <!-- fonts -->
-  <link href='https://fonts.googleapis.com/css?family=Source+Sans+Pro:400,600,300,300italic,200' rel='stylesheet' type='text/css'>
-  <!-- style-->
-  <link rel="stylesheet" href="{{ "/css/main.css" | prepend: site.baseurl }}">
-  <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <link rel="alternate" type="application/rss+xml" title="{{ site.data.settings.title }}" href="{{ "/feed.xml" | prepend: site.baseurl | prepend: site.url }}">
-  <!-- All that meta crap -->
-  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.data.settings.description | replace: '-- MARKET --', site.data.settings.client.market | replace: '-- CLIENT BRAND --', site.data.settings.client.brand }}
-	{% endif %}">
-  <meta name="content-language" content="en_US">
-  <meta name="author" content="{{site.data.settings.client.name}}">
-  <meta name="web_author" content="Brent Stradling">
-  <meta name="copyright" content="{{site.data.settings.client.name}}">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  
+  <!-- Site styles (load last so our rules override libraries) -->
+  <link rel="stylesheet" href="/css/main.css?v={{ site.time | date: '%s' }}">
 
-  <!--Facebook -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="{% if page.title %}{{ page.title }}{% else %}{{ site.data.settings.title }}{% endif %}">
-  <meta itemprop="name" content="{% if page.title %}{{ page.title }}{% else %}{{ site.data.settings.title }}{% endif %}">
-  <meta property="og:url" content="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
-  <meta property="og:description" content="{{site.data.settings.description | replace: '-- MARKET --', site.data.settings.client.market | replace: '-- CLIENT BRAND --', site.data.settings.client.brand }}">
-  <meta property="og:site_name" content="{{site.data.settings.title}}">
+  {%- comment -%}
+    One description, one URL and one image per page, computed once and read by
+    the meta description, Open Graph and Twitter tags below, so they can never
+    disagree. Page excerpts (About, FAQ) are hand-written and ship whole; post
+    excerpts are auto-extracted first paragraphs and are trimmed to 160.
+    The -- MARKET -- / -- CLIENT BRAND -- tokens are filled the same way the
+    site description's are, so the template's FAQ excerpt fills itself in.
+  {%- endcomment -%}
+  {%- assign page_desc = site.data.settings.description -%}
+  {%- if page.excerpt -%}
+    {%- assign excerpt_text = page.excerpt | strip_html | strip_newlines | strip -%}
+    {%- if excerpt_text != '' -%}
+      {%- if page.is_post -%}
+        {%- assign page_desc = excerpt_text | truncate: 160 -%}
+      {%- else -%}
+        {%- assign page_desc = excerpt_text -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign page_desc = page_desc | replace: '-- MARKET --', site.data.settings.client.market | replace: '-- CLIENT BRAND --', site.data.settings.client.brand -%}
+  {%- assign page_share_url = site.data.settings.podcast.client_website_URL | append: page.url | replace: 'index.html', '' -%}
+  {%- if page.is_post and page.youtube_code -%}
+    {%- assign yt_id = page.youtube_code | remove: 'https://youtu.be/' | remove: 'https://www.youtube.com/watch?v=' -%}
+    {%- assign page_share_image = 'https://img.youtube.com/vi/' | append: yt_id | append: '/maxresdefault.jpg' -%}
+  {%- elsif page.is_post -%}
+    {%- assign page_share_image = site.data.settings.podcast.client_website_URL | append: page.youtube_alternate_image -%}
+  {%- else -%}
+    {%- assign page_share_image = site.data.settings.podcast.client_website_URL | append: site.data.settings.share_image -%}
+  {%- endif -%}
+
+  {%- comment -%} The blog list's paging (jekyll-paginate-v2) gives the home page _config.yml's title ("Vyral Template");
+       show the site's own title there instead (page 2 on: "<site title> - page 2"). {%- endcomment -%}
+  {%- assign vs_title = page.title -%}
+  {%- if paginator and site.title and site.title != '' and site.data.settings.title and site.data.settings.title != '' -%}
+    {%- assign vs_paged = site.title | append: ' - page ' -%}
+    {%- if page.title == site.title or page.title contains vs_paged -%}
+      {%- assign vs_title = page.title | replace_first: site.title, site.data.settings.title -%}
+    {%- endif -%}
+  {%- endif -%}
+  <title>{% if vs_title %}{{ vs_title }}{% else %}{{ site.data.settings.title }}{% endif %}</title>
+  <meta name="description" content="{{ page_desc | escape }}">
+
+  {%- comment -%} Hidden posts (hidden: true) stay reachable but ask search engines not to index them. {%- endcomment -%}
+  {%- if page.hidden -%}{%- assign robots_rule = 'noindex, follow' -%}{%- else -%}{%- assign robots_rule = 'index, follow, max-image-preview:large' -%}{%- endif %}
+  <meta content="{{ robots_rule }}" name="robots">
+  <meta content="{{ robots_rule }}" name="googlebot">
+  <meta name="copyright" content="Vyral Marketing, Inc." />
+
+  <script src="/js/lightbox.js" type="text/javascript" defer></script>
+  <script src="/js/script.js" type="text/javascript" defer></script>
+
+  <!-- Facebook Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+          n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '909073350302686');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" src="https://www.facebook.com/tr?id=909073350302686&ev=PageView
+  &noscript=1" />
+  </noscript>
+  <!-- End Facebook Pixel Code -->
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-679563641"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'AW-679563641');
+  </script>
+
+  {% if site.data.settings.code.meta_pixel_code %}
+  <!-- client Meta Pixel -->
+  {{ site.data.settings.code.meta_pixel_code }}
+  {% endif %}
+
+  <!-- OPEN GRAPH: every tag describes and points at this page -->
+  <meta property="og:title" content="{% if vs_title %}{{ vs_title | escape }}{% else %}{{ site.data.settings.title | escape }}{% endif %}">
+  <meta property="og:description" content="{{ page_desc | escape }}">
+  <meta property="og:url" content="{{ page_share_url }}">
+  <meta property="og:image" content="{{ page_share_image }}">
+  <meta property="og:site_name" content="{{ site.data.settings.client.name }} | {{ site.data.settings.client.brand }}">
   <meta property="og:locale" content="en_US">
-  <meta property="og:image" content="{{site.image}}">
-  <meta property="fb:admins" content="{{site.fb-admins}}">
-  <meta property="og:rich_attachment" content="true">
+  {%- if page.is_post %}
+  {%- comment -%} Same dates as the visible "Published · Last updated" line and the Article label. {%- endcomment -%}
+  {%- assign post_modified = page.last_modified_at | default: page.date %}
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="{{ page.date | date_to_xmlschema }}">
+  <meta property="article:modified_time" content="{{ post_modified | date_to_xmlschema }}">
+  <meta property="og:updated_time" content="{{ post_modified | date_to_xmlschema }}">
+  <meta property="article:author" content="{{ site.data.settings.podcast.client_website_URL }}/about">
+  {%- else %}
+  <meta property="og:type" content="website">
+  {%- endif %}
 
-  <!-- Oldschool meta content -->
-  <meta itemprop="description" content="{{site.data.settings.description | replace: '-- MARKET --', site.data.settings.client.market | replace: '-- CLIENT BRAND --', site.data.settings.client.brand }}">
-  <meta name="keywords" content="{{site.keywords}}">
-  <meta name="copyright" content="Copyright © {{ site.time | date: '%Y' }}">
-  <meta name="author" content="{{site.data.settings.client.name}}">
-  <meta name="designer" content="Brent Stradling, Emma Drews">
-  <meta name="email" content="{{site.data.settings.client.email}}">
-  <meta name="robots" content="index, follow">
-  <meta name="googlebot" content="index, follow">
-  <link type="text/plain" rel="author" href="{{site.url}}/humans.txt">
-  <link rel="author" href="{{site.data.settings.socials.gplus}}"/>
+  {% if site.data.settings.fb-admins %}
+    <meta property="fb:admins" content="{{ site.data.settings.fb-admins }}">
+  {% endif %}
 
-  <!-- ICONS HOLY CRAP -->
-	<link rel="apple-touch-icon" sizes="76x76" href="/img/favicons/apple-touch-icon.png">
-	<link rel="icon" type="image/png" href="/img/favicons/favicon-32x32.png" sizes="32x32">
-	<link rel="icon" type="image/png" href="/img/favicons/favicon-16x16.png" sizes="16x16">
-	<link rel="manifest" href="/img/favicons/manifest.json">
-	<link rel="mask-icon" href="/img/favicons/safari-pinned-tab.svg" color="#5bbad5">
-	<meta name="theme-color" content="{{site.data.settings.site_colors.theme_color}}">
+  <!-- Twitter: same description, URL and image as Open Graph -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="twitter:domain" content="{{ site.data.settings.podcast.client_website_URL | remove: 'https://' }}">
+  <meta property="twitter:url" content="{{ page_share_url }}">
+  <meta name="twitter:title" content="{% if vs_title %}{{ vs_title | escape }}{% else %}{{ site.data.settings.title | escape }}{% endif %}">
+  <meta name="twitter:description" content="{{ page_desc | escape }}">
+  <meta name="twitter:image" content="{{ page_share_image }}">
+
+    {% assign cfg = site.data.settings.client.url | default: site.data.settings.podcast.client_website_URL %}
+  {% if cfg contains '://' %}
+    {% assign base = cfg %}
+  {% else %}
+    {% assign base = 'https://' | append: cfg %}
+  {% endif %}
+  <link rel="canonical" href="{{ site.data.settings.podcast.client_website_URL }}{{ page.url | replace:'index.html','' }}">
+  
+  <link rel="alternate" type="application/rss+xml" title="{{ site.data.settings.title }}" href="{{ site.data.settings.podcast.client_website_URL }}/feed.xml">
+
+  <!-- FAVICONS -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="manifest" href="{{ '/site.webmanifest' | relative_url }}">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <meta name="msapplication-TileColor" content="#da532c">
+  <meta name="msapplication-config" content="/browserconfig.xml">
+  <meta name="theme-color" content="{{site.data.settings.site_colors.theme_color}}">
+
+
+
+   <!-- Schema Markup for Client Details -->
+  {%- comment -%}
+    One client profile for the whole site. The About page's ProfilePage and
+    every post's video label point at the same @id, so search engines and AI
+    tools merge them into a single person instead of several competing ones.
+    Personal profiles go on the person; the company's own accounts go on the
+    business below, which names the person as its founder.
+  {%- endcomment -%}
+  {%- assign schema_client = site.data.settings.client -%}
+  {%- assign site_root = site.data.settings.podcast.client_website_URL -%}
+  {%- assign person_id = site_root | append: '/about#person' -%}
+  {%- assign business_id = site_root | append: '/#business' -%}
+  {%- assign person_links = '' | split: '' -%}
+  {%- if schema_client.socials.linkedin_personal and schema_client.socials.linkedin_personal != '' -%}{%- assign person_links = person_links | push: schema_client.socials.linkedin_personal -%}{%- endif -%}
+  {%- if schema_client.socials.instagram and schema_client.socials.instagram != '' -%}{%- assign person_links = person_links | push: schema_client.socials.instagram -%}{%- endif -%}
+  {%- if schema_client.socials.x and schema_client.socials.x != '' -%}{%- assign person_links = person_links | push: schema_client.socials.x -%}{%- endif -%}
+  {%- if schema_client.socials.zillow and schema_client.socials.zillow != '' -%}{%- assign person_links = person_links | push: schema_client.socials.zillow -%}{%- endif -%}
+  {%- assign business_links = '' | split: '' -%}
+  {%- if schema_client.socials.facebook and schema_client.socials.facebook != '' -%}{%- assign business_links = business_links | push: schema_client.socials.facebook -%}{%- endif -%}
+  {%- if schema_client.socials.instagram_business and schema_client.socials.instagram_business != '' -%}{%- assign business_links = business_links | push: schema_client.socials.instagram_business -%}{%- endif -%}
+  {%- if schema_client.socials.linkedin and schema_client.socials.linkedin != '' -%}{%- assign business_links = business_links | push: schema_client.socials.linkedin -%}{%- endif -%}
+  {%- if schema_client.socials.youtube and schema_client.socials.youtube != '' -%}{%- assign business_links = business_links | push: schema_client.socials.youtube -%}{%- endif -%}
+  {%- if schema_client.socials.tiktok and schema_client.socials.tiktok != '' -%}{%- assign business_links = business_links | push: schema_client.socials.tiktok -%}{%- endif -%}
+  {%- assign has_talk = false -%}{%- if schema_client.featured_talk.url and schema_client.featured_talk.url != '' -%}{%- assign has_talk = true -%}{%- endif -%}
+  {%- assign has_podcast = false -%}{%- if site.data.settings.podcast.apple_podcast_link and site.data.settings.podcast.apple_podcast_link != '' -%}{%- assign has_podcast = true -%}{%- endif %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": "{{ person_id }}",
+    "name": {{ schema_client.name | jsonify }},
+    "jobTitle": {{ schema_client.job_title | default: site.data.settings.about_me.subheadline | jsonify }},
+    "url": "{{ site_root }}/about",
+    "image": "{{ site_root }}{{ site.data.settings.blog.author.image }}",
+    "worksFor": { "@id": "{{ business_id }}" },
+    {%- if has_talk or has_podcast %}
+    "subjectOf": [
+      {%- if has_talk %}
+      {
+        "@type": "CreativeWork",
+        "name": {{ schema_client.featured_talk.title | default: 'Featured talk' | jsonify }},
+        "url": "{{ schema_client.featured_talk.url }}"
+      }{% if has_podcast %},{% endif %}
+      {%- endif %}
+      {%- if has_podcast %}
+      {
+        "@type": "PodcastSeries",
+        "name": {{ site.data.settings.podcast.title | jsonify }},
+        "url": "{{ site.data.settings.podcast.apple_podcast_link }}"
+      }
+      {%- endif %}
+    ],
+    {%- endif %}
+    "sameAs": {{ person_links | jsonify }}
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": "{{ business_id }}",
+    "name": {{ site.data.settings.client.brand | jsonify }},
+    "founder": { "@id": "{{ person_id }}" },
+    "sameAs": {{ business_links | jsonify }},
+    "image": "{{ site.data.settings.podcast.client_website_URL }}{{site.data.settings.share_image}}",
+    "logo": "{{ site.data.settings.podcast.client_website_URL }}/siteicon.png",
+    "url": "{{ site.data.settings.podcast.client_website_URL }}",
+    "telephone": "{{ site.data.settings.client.phone_e164 }}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{{ site.data.settings.client.address }}",
+      "addressLocality": "{{ site.data.settings.client.city }}",
+      "addressRegion": "{{ site.data.settings.client.state }}",
+      "postalCode": "{{ site.data.settings.client.zip }}",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": "{{ site.data.settings.client.latitude }}",
+      "longitude": "{{ site.data.settings.client.longitude }}"
+    },
+    "priceRange": "$250,000.00 - $6,000,000.00"
+  }
+  </script>
+
+{%- comment -%}
+  FAQPage schema. Built with `jsonify`, which emits the surrounding quotes and
+  escapes backslashes, quotes and control characters correctly. Do NOT hand-quote
+  these values: answers contain markdown escapes such as `5\.0`, and a raw `\.`
+  is not a valid JSON escape, which invalidates the whole block.
+
+  markdownify -> strip_html turns the markdown answer into plain text (so `**bold**`
+  does not leak in), and normalize_whitespace collapses the resulting newlines into
+  single spaces (so paragraphs do not jam together as "reviews.**As of September").
+
+  Only output on the /faq page, the one page that shows every question in
+  full: Google requires FAQ markup to match what readers can see. [AS OF]
+  markers become "as of Month Year" (see as-of-setup.html).
+{%- endcomment -%}
+{% include as-of-setup.html %}
+{%- assign faq_schema_items = site.data.faqs.faqs_questions | where: "show_on_page", true -%}
+{%- if site.data.faqs.show_faqs_section and faq_schema_items.size > 0 and page.url == '/faq' %}
+  <!-- Query FAQs for main page FAQs -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "{{ site.data.settings.podcast.client_website_URL }}/faq",
+    "mainEntity": [
+      {%- for questions in faq_schema_items %}
+      {
+        "@type": "Question",
+        "name": {{ questions.question | markdownify | strip_html | normalize_whitespace | strip | jsonify }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ questions.answer | replace: as_of_from, as_of_to | markdownify | strip_html | replace: '&amp;', '&' | replace: '&rsquo;', '’' | replace: '&lsquo;', '‘' | replace: '&ldquo;', '“' | replace: '&rdquo;', '”' | replace: '&quot;', '"' | replace: '&ndash;', '–' | replace: '&mdash;', '—' | replace: '&hellip;', '…' | normalize_whitespace | strip | jsonify }}
+        }
+      }{% unless forloop.last %},{% endunless %}
+      {%- endfor %}
+    ]
+  }
+  </script>
+{%- endif -%}
+
+{% if page.layout == 'post' %}
+  {%- comment -%}
+    The post's own Q&A, shown under the article, labeled as an FAQPage
+    (QAPage is only for single-question forum pages).
+  {%- endcomment -%}
+  {% if page.post_faq_enabled and page.post_faqs.size > 0 %}
+    <script type="application/ld+json">
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "url": "{{ page_share_url }}",
+    "mainEntity": [
+      {% for questionposts in page.post_faqs %}
+            {
+              "@type": "Question",
+              "name": {{ questionposts.question | markdownify | strip_html | normalize_whitespace | strip | jsonify }},
+              "acceptedAnswer": {
+              "@type": "Answer",
+              "text": {{ questionposts.answer | markdownify | strip_html | replace: '&amp;', '&' | replace: '&rsquo;', '’' | replace: '&lsquo;', '‘' | replace: '&ldquo;', '“' | replace: '&rdquo;', '”' | replace: '&quot;', '"' | replace: '&ndash;', '–' | replace: '&mdash;', '—' | replace: '&hellip;', '…' | normalize_whitespace | strip | jsonify }}
+              }
+            }{% unless forloop.last %},{% endunless %}
+          {% endfor %}
+    ]     
+    }
+    </script>
+  {% endif %}
+
+  {%- comment -%}
+    Article label for every post (BlogPosting is Google's Article type for blog
+    posts). Its dates match the visible "Published · Last updated" line; it
+    names the client as author and the business as publisher through the same IDs as
+    the site-wide profile, and points to the post's video when there is one.
+  {%- endcomment -%}
+  {%- assign article_modified = page.last_modified_at | default: page.date %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": "{{ page_share_url }}#article",
+    "headline": {{ page.title | strip | truncate: 110 | jsonify }},
+    "description": {{ page_desc | jsonify }},
+    "image": ["{{ page_share_image }}"],
+    "datePublished": "{{ page.date | date_to_xmlschema }}",
+    "dateModified": "{{ article_modified | date_to_xmlschema }}",
+    "author": { "@id": "{{ person_id }}" },
+    "publisher": { "@id": "{{ business_id }}" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": "{{ page_share_url }}" },
+    "url": "{{ page_share_url }}",
+    "inLanguage": "en-US"{% if yt_id and yt_id != '' %}{% unless page.video_label == false %},
+    "video": { "@id": "{{ page_share_url }}#video" }{% endunless %}{% endif %}
+  }
+  </script>
+
+  {%- comment -%}
+    Video label for the post's YouTube video, so Google and AI tools can list it
+    as a video by the client (linked to the site-wide profile). On by default; untick "Video label" on a post to
+    turn it off. Posts without a YouTube code get nothing.
+  {%- endcomment -%}
+  {%- assign video_root = site.data.settings.podcast.client_website_URL -%}
+  {% if yt_id and yt_id != '' %}{% unless page.video_label == false %}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "@id": "{{ page_share_url }}#video",
+    "name": {{ page.title | jsonify }},
+    "description": {{ page.episode_description | default: page.excerpt | default: page.subtitle | default: page.title | strip_html | strip_newlines | strip | jsonify }},
+    "thumbnailUrl": [{% if page.youtube_alternate_image and page.youtube_alternate_image != '' %}"{{ video_root }}{{ page.youtube_alternate_image | strip }}", {% endif %}"https://i.ytimg.com/vi/{{ yt_id }}/hqdefault.jpg"],
+    "uploadDate": "{{ page.date | date_to_xmlschema }}",
+    "embedUrl": "https://www.youtube.com/embed/{{ yt_id }}",
+    "url": "https://www.youtube.com/watch?v={{ yt_id }}",
+    "mainEntityOfPage": "{{ page_share_url }}",
+    "inLanguage": "en-US",
+    "creator": { "@id": "{{ person_id }}" },
+    "publisher": { "@id": "{{ business_id }}" }
+  }
+  </script>
+  {% endunless %}{% endif %}
+{% endif %}
+
+{%- comment -%}
+  Breadcrumb trail (Home › page) on every page except the home page and the
+  blog's paginated list pages. Posts sit directly under Home because the blog
+  list is the home page.
+{%- endcomment -%}
+{%- assign crumb_url = page.url | replace: 'index.html', '' -%}
+{%- if crumb_url != '/' and page.title and page.title != '' %}{% unless crumb_url contains '/page' and paginator %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.data.settings.podcast.client_website_URL }}/" },
+    { "@type": "ListItem", "position": 2, "name": {{ page.title | strip | jsonify }}, "item": "{{ page_share_url }}" }
+  ]
+}
+</script>
+{% endunless %}{% endif %}
+
+{%- comment -%}
+  Video labels for testimonial videos, only while the Testimonials section is on
+  (a switched-off section's sample quotes stay out of search results).
+{%- endcomment -%}
+{% if site.data.settings.testimonials.enabled %}
+{% for quote in site.data.settings.testimonials.quotes %}
+  {% if quote.video.enabled %}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "VideoObject",
+      "name": "Client Testimonial – {{ quote.name | escape }}",
+      "description": {{ quote.text | strip | jsonify }},
+      "thumbnailUrl": "{{ site.data.settings.podcast.client_website_URL }}{{ quote.image }}",
+      "uploadDate": "{{ quote.video.upload_date | default: site.time | date: "%Y-%m-%d" }}",
+      "contentUrl": "{{ site.data.settings.podcast.client_website_URL }}{{ quote.video.path }}",
+      "embedUrl": "{{ site.data.settings.podcast.client_website_URL }}{{ quote.link }}",
+      "publisher": {
+        "@type": "Organization",
+        "name": "{{ site.client.brand | escape }}",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "{{ site.data.settings.podcast.client_website_URL }}{{ site.data.settings.images.navbar_logo_path }}"
+        }
+      }
+    }
+    </script>
+  {% endif %}
+{% endfor %}
+{% endif %}
+
 </head>

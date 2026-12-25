@@ -1,40 +1,61 @@
-<div class="testimonial-area">
-		{% if site.data.testimonials.show_testimonials_section == true %}
-			<div class="testimonial-container">
-				<div class="testimonial-navigation">
-		  		<a class="testimonial-btn prev"><i class="fa fa-arrow-left"></i></a>
-						<h3>Hear what people are saying about us:</h3>
-		  		<a class="testimonial-btn next"><i class="fa fa-arrow-right"></i></a>
-				</div>
-				<div id="owl-carousel" class="owl-carousel">
-		      {% for item in site.data.testimonials.testimonial %}
+{% if site.data.settings.testimonials.enabled %}
 
-						<div class="item-container">
-							<div class="item">
-								<div id="item-truncated">
-		            {{item.quote | prepend: '<p class="testimonial">' | append: '</p>' | truncate: 300 }}
-								{% if item.quote.size >= 296 %}
-									<p class="expand item-toggle">Show More <i class="fa fa-plus-square-o expand"></i></p>
-								{% endif %}
-								</div>
-								<div id="item-expanded" class="item-hide">
-		            {{item.quote | prepend: '<p class="testimonial">' | append: '</p>' }}
-								{% if item.quote.size >= 296 %}
-									<p class="expand item-toggle">Show Less <i class="fa fa-minus-square-o expand"></i></p>
-								{% endif %}
-								</div>
-		            {{item.name | prepend: '<p class="testimonial-attribute"> - ' | append: '</p>'}}
-								<div class="testimonial-audio">
-									{% if item.audio != null %}
-										<p>Listen to the whole Interview:</p>
-										<audio class="jp-player-simple" src="{{item.audio}}" preload="auto">Your browser does not support HTML5 audio, please <a href="http://browsehappy.com/">update your browser.</a></audio>
-									{% endif %}
-									<i class="fa fa-quote-right fa-2x"></i>
-								</div>
-							</div>
+{% assign photo_style = site.data.settings.testimonials.photo_style | default: 'classic' %}
+<div class="testimonials-container-new photo-style-{{ photo_style }}">
+	<div class="testimonials-header">
+		<h2>{{ site.data.settings.testimonials.header_text }}</h2>
+	</div>
+
+	{% for item in site.data.settings.testimonials.quotes %}
+	{% assign loopindex = forloop.index | modulo: 2 %}
+
+	{% if loopindex == 1 %}
+	<div class="client-container off-color">
+		<div class="client-testimonial">
+			{% else %}
+			<div class="client-container">
+				<div class="client-testimonial flipped">
+					{% endif %}
+
+					{% if item.video.enabled == true %}
+					<div class="video-container" style="cursor: pointer;" onclick="lightbox_open('{{ forloop.index }}');">
+						<div class="video-wrapper">
+							<!-- <a href="{{ item.link }}" aria-label="Client testimonial link"> -->
+							<video src="{{ item.video.path }}" playsinline autoplay muted loop></video>
+							<!-- </a> -->
 						</div>
-					{% endfor %}
+					</div>
+
+					<div class="lightbox-{{ forloop.index }}">
+						<div class="boxclose" onClick="lightbox_close('{{ forloop.index }}');"></div>
+						<video class="video-{{ forloop.index }}" width="600" controls>
+							<source src="{{ item.video.path }}" type="video/mp4">
+							Your browser does not support the video tag.
+						</video>
+					</div>
+
+					<div class="fade-{{ forloop.index }}" onClick="lightbox_close('{{ forloop.index }}');"></div>
+
+					{% else %}
+					<div class="image-container">
+						<a href="{{ item.link }}" aria-label="Client testimonial link">
+							<img src="{{ site.baseurl }}{{ item.image }}" alt="Client testimonial link" loading="lazy" />
+						</a>
+					</div>
+					{% endif %}
+
+					<div class="quote">
+						{{ item.text }}
+						<p class="name">- {{ item.name }}</p>
+					</div>
 				</div>
 			</div>
+			{% endfor %}
+
+			<div class="cta-button-container">
+				{% include cta-button.html %}
+			</div>
+
+		</div>
+
 		{% endif %}
-</div>

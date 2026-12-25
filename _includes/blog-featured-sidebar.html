@@ -1,0 +1,28 @@
+{% assign posts = site.posts | where: "featured", "true" %}
+
+{% if posts.size > 0 %}
+<div class="featured-container">
+	<h3>Featured</h3>
+	<hr>
+	<ul>
+		{% for post in posts %}
+		<li>
+			<div class="blog-card">
+				<div class="image">
+					<a href="{{ site.baseurl }}{{post.url}}">
+
+						{% include post-thumb.html post=post %}
+
+					</a>
+				</div>
+				<div class="title">
+					<a href="{{ site.baseurl }}{{post.url}}">
+						<p>{{ post.title }}</p>
+					</a>
+				</div>
+			</div>
+		</li>
+		{% endfor %}
+	</ul>
+</div>
+{% endif %}

@@ -14,13 +14,21 @@ kramdown:
   input: GFM
 highlighter: rouge
 
-paginate: 6
+# Blog pagination (jekyll-paginate-v2). The blog list (index.html) shows per_page posts per page, newest first;
+# page 2 is /page2/ and so on (the same addresses as the old jekyll-paginate). Posts with hidden: true are left out.
+pagination:
+  enabled: true
+  per_page: 6
+  permalink: '/page:num/'
+  title: ':title - page :num'
+  sort_field: 'date'
+  sort_reverse: true
 permalink: none
 
 gems:
   - jemoji
   - octopress-autoprefixer
-  - jekyll-paginate
+  - jekyll-paginate-v2
   - jekyll-sitemap
   - jekyll-admin
 #  - jekyll-seo-tag

@@ -1,103 +1,328 @@
-<div class="container-fluid footer">
-<div class="container footer">
-	    <div class="row footer-pad">
-	      {% comment %} if something is missing from the contact info it won't print extra columns {% endcomment %}
-	      {% if site.data.settings.client.brand == null and site.data.settings.client.brokerage == null %}
-	        <div class="col-sm-6">
-	          <span itemprop="founder">{{site.data.settings.client.name}}</span>
-						{% if site.data.settings.client.license_number != null %}
-						<br><span>{{site.data.settings.client.license_number }}
-					{% endif %}
-	        </div>
-	        <div class="col-sm-6">
-	          <address itemprop="address">{{site.data.settings.client.address}}</address>
-	        </div>
-	      {% elsif site.data.settings.client.brand == null %}
-	        <div class="col-sm-4">
-	          <span itemprop="founder">{{site.data.settings.client.name}}</span>
-						{% if site.data.settings.client.license_number != null %}
-						<br><span>{{site.data.settings.client.license_number }}
-							{% endif %}
-	        </div>
-	        <div class="col-sm-4">
-	          <span itemprop="branchof">{{site.data.settings.client.brokerage}}</span>
-	        </div>
-	        <div class="col-sm-4">
-	          <address itemprop="address">{{site.data.settings.client.address}}</address>
-	        </div>
-	      {% elsif site.data.settings.client.brokerage == null  %}
-	        <div class="col-sm-4">
-	          <span itemprop="founder">{{site.data.settings.client.name}}</span>
-						{% if site.data.settings.client.license_number != null %}
-						<br><span>{{site.data.settings.client.license_number }}
-					{% endif %}
-	        </div>
-	        <div class="col-sm-4">
-	          <span itemprop="brand">{{site.data.settings.client.brand}}</span>
-	        </div>
-	        <div class="col-sm-4">
-	          <address itemprop="address">{{site.data.settings.client.address}}</address>
-	        </div>
-	      {% else %}
-	        <div class="col-sm-3">
-	          <span itemprop="founder">{{site.data.settings.client.name}}</span>
-						{% if site.data.settings.client.license_number != null %}
-						<br><span>{{site.data.settings.client.license_number }}
-					{% endif %}
-	        </div>
-	        <div class="col-sm-3">
-	          <span itemprop="brand">{{site.data.settings.client.brand}}</span>
-	        </div>
-	        <div class="col-sm-3">
-	          <span itemprop="branchof">{{site.data.settings.client.brokerage}}</span>
-	        </div>
-	        <div class="col-sm-3">
-	          <address itemprop="address">{{site.data.settings.client.address}}</address>
-	        </div>
-	      {% endif %}
-	    </div>
-	    <hr>
-	    <div class="row">
-	      <div class="col-sm-4">
-					{% if site.data.settings.client.phone2 != null %}
-					{{ site.data.settings.client.phone_type }}: <a href="tel:{{site.data.settings.client.phone | prepend: "1-"}}" itemprop="telephone">{{ site.data.settings.client.phone }}</a><br />
-					{{ site.data.settings.client.phone2_type }}: <a href="tel:{{site.data.settings.client.phone2 | prepend: "1-"}}" itemprop="telephone">{{ site.data.settings.client.phone2 }}</a><br />
-					{% else %}
-	        <a href="tel:{{site.data.settings.client.phone | prepend: "1-"}}" itemprop="telephone">{{site.data.settings.client.phone}}</a>
-					{% endif %}
+<footer class="container-fluid footer">
+	<div class="footer-container">
 
-	      </div>
-	      <div class="col-sm-4"><a href="mailto:{{site.data.settings.client.email}}">{{site.data.settings.client.email}}</a></div>
-	      <div class="col-sm-4"><a href="{{site.data.settings.client.url}}" target="_blank">{{site.data.settings.client.url | remove: "http://" | remove: "https://"}}</a></div>
-	    </div>
-	    <div class="row">
-	      <div class="twelve columns footer-socials">
-	        {% include socials.html %}
-	    </div>
-	  </div>
-	  <div class="attribution">
-			{% if site.data.settings.client.brand != null %}
-				<p>&copy;{{ site.time | date: '%Y' }} {{site.data.settings.client.brand}}</p>
-			{% else %}
-				<p>&copy;{{ site.time | date: '%Y' }} {{site.data.settings.client.name}}</p>
+		<div class="links-container">
+
+			<div class="link">
+				<a href="/" aria-label="Home">
+					<p>Home</p>
+				</a>
+			</div>
+
+			{% if site.data.settings.hero.show_footer_link %}
+			<div class="link">
+				<a href="{{ site.data.settings.hero.button_link }}"
+					aria-label="{{ site.data.settings.hero.button_text }}" target="_blank">
+					<p>{{ site.data.settings.hero.button_text }}</p>
+				</a>
+			</div>
 			{% endif %}
-	    Proudly Brought To You By
-	    <a href="http://getvyral.com" target="_blank">
-				Vyral Marketing</a><br>
-				<a href="https://www.getvyral.com/business-disclosures" target="_blank" style="text-decoration:underline;">Business Disclosure</a><br>
-				<a href="http://getvyral.com" target="_blank">
-	    <svg id="Layer_1" class="vyral-logo" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 86.06 82.39"><path d="M225,427.63a39.49,39.49,0,0,0-34.46,58.8l-1.47,2.86L178.43,510l21.11-9.85,2.27-1.06A39.49,39.49,0,1,0,225,427.63Zm5.68,62.7H218.79l-14.42-45h11.15l5.47,19c1.54,5.34,2.94,10.48,4,16.09h0.2c1.13-5.41,2.54-10.75,4.07-15.89L235,445.34h10.81Z" transform="translate(-178.43 -427.63)"/></svg></a>
-	    </a>
-	  </div>
-</div>
-	</div>
 
-<!-- </footer> -->
-<script type="text/javascript" src="/js/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/1.6.0/clipboard.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha384-Tc5IQib027qvyjSMfHjOMaLkfuWVxZxUPnCJA7l2mCWNIpG9mGCD8wGNIcPD7Txa" crossorigin="anonymous"></script>
-<script type="text/javascript" src="https://use.fontawesome.com/3958139b47.js"></script>
-<script type="text/javascript" src="/js/script.js"></script>
-<script type="text/javascript" src="/js/owl.carousel.min.js"></script>
-<script type="text/javascript" src="/js/jquery.jplayer.min.js"></script>
-<script type="text/javascript" src="/js/media-player.js"></script>
+			{% for item in site.data.settings.sidebar_CTAs %}
+			{% if item.show_footer_link %}
+			<div class="link">
+				<a href="{{ site.baseurl }}{{ item.url}}" aria-label="{{ item.title }}" target="_blank">
+					<p>{{ item.title}}</p>
+				</a>
+			</div>
+			{% endif %}
+			{% endfor %}
+
+			{% if site.data.settings.about_me.show_footer_link %}
+				{% if site.data.settings.about_me.button.open_in_new_tab %}
+					{% assign target = "_blank" %}
+				{% else %}
+					{% assign target = "_self" %}
+				{% endif %}
+			<div class="link">
+				<a href="{{ site.baseurl }}{{ site.data.settings.about_me.button.link }}" aria-label="{{ site.data.settings.about_me.button.text }}" target="{{ target }}">{{ site.data.settings.about_me.button.text }}</a>
+			</div>
+			{% endif %}
+
+			{% if site.data.faqs.show_footer_link %}
+			<div class="link">
+				<a href="{{ site.baseurl }}/faq" aria-label="Frequently Asked Questions">FAQ</a>
+			</div>
+			{% endif %}
+
+			{% for item in site.data.settings.CTAS %}
+			{% if item.show_footer_link %}
+			<div class="link">
+				<a href="{{ site.baseurl }}{{ item.url}}" aria-label="{{ item.title }}" target="_blank">
+					<p>{{ item.title}}</p>
+				</a>
+			</div>
+			{% endif %}
+			{% endfor %}
+
+			{% for page in site.pages | sort: 'optional_custom_pages_footer_order' %}
+			{% if page.has_footer_link == true %}
+			<div class="link">
+				<a href="{{ site.baseurl }}{{ page.url }}" aria-label="{{ page.title }}" target="_blank">
+					<p>{{ page.title }}</p>
+				</a>
+			</div>
+			{% endif %}
+			{% endfor %}
+
+		</div>
+
+		<div class="access-container">
+			<p>We are committed to ensuring digital accessibility for those with disabilities. We are always working to
+				improve
+				the accessibility of our website for everyone, and we welcome feedback and accommodation requests. If
+				you wish
+				to
+				report an issue or seek an accommodation, <a href="mailto:{{ site.data.settings.client.email }}"
+					aria-label="Email">please
+					let us know</a>.</p>
+		</div>
+
+		<div class="contact-container">
+			<p class="contact-lead">
+				<strong>Want to talk to a person?</strong> Call us now at 
+					<a href="tel:{{ site.data.settings.client.phone_e164 }}" aria-label="Phone">
+						{{ site.data.settings.client.phone_display }}
+					</a> 
+					for a free, <span style="white-space: nowrap">no-obligation</span> consultation.
+			</p>
+			<p>
+				<b>{{ site.data.settings.client.brand }}</b> |
+
+				{% if site.data.settings.client.brokerage and site.data.settings.client.brokerage != "" %}
+					{{ site.data.settings.client.brokerage }} |
+				{% endif %}
+
+				{% if site.data.settings.client.address != null %}
+					{{ site.data.settings.client.address }},
+				{% endif %}
+
+				{% if site.data.settings.client.city != null %}
+					{{ site.data.settings.client.city }}, 
+				{% endif %}
+				
+				{% if site.data.settings.client.state != null %}
+					{{ site.data.settings.client.state }} 
+				{% endif %}
+
+				{% if site.data.settings.client.zip != null %}
+					{{ site.data.settings.client.zip }} |
+				{% endif %}
+				
+				{% if site.data.settings.client.license_number != null %}
+					License #{{ site.data.settings.client.license_number }} |
+				{% endif %}
+
+				<a href="mailto:{{ site.data.settings.client.email }}" aria-label="Email">{{
+					site.data.settings.client.email }}</a>
+			</p>
+		</div>
+
+		<div class="logo">
+			<img src="{{ site.baseurl }}{{ site.data.settings.images.footer_logo_path }}" alt="Company logo" loading="lazy" />
+		</div>
+
+		{% if site.data.settings.podcast.apple_podcast_link != null %}
+			<div class="podcasts">
+				<a href="{{ site.data.settings.podcast.apple_podcast_link }}" target="_blank"><img src="/uploads/podcast.webp" alt="Apple Podcasts" width="100" loading="lazy"/></a>
+			</div>
+		{% endif %}
+
+		<div class="socials-policy-container">
+
+			<div class="socials">
+				<p>Follow Us: </p>
+				<div class="icons">
+					{% for social in site.data.settings.footer.socials %}
+					{% if social.url %}
+					<a href="{{ social.url }}" aria-label="Link to {{ social.url }}" target="_blank">
+						<img src="{{ site.baseurl }}{{ social.icon }}" alt="Link to {{ social.url }}" width="35" height="35" loading="lazy" />
+					</a>
+					{% endif %}
+					{% endfor %}
+				</div>
+			</div>
+			<div class="policies">
+
+				{% if site.data.settings.footer.custom_policies.privacy.enabled == true %}
+				<div class="policy">
+					<a href="{{ site.data.settings.footer.custom_policies.privacy.url }}"
+						aria-label="{{ site.data.settings.footer.custom_policies.privacy.title }}" target="_blank">{{
+						site.data.settings.footer.custom_policies.privacy.title }}</a>
+				</div>
+				{% endif %}
+
+				{% if site.data.settings.footer.custom_policies.privacy.enabled == true and
+				site.data.settings.footer.custom_policies.terms.enabled == true %}
+				|
+				{% endif %}
+
+				{% if site.data.settings.footer.custom_policies.terms.enabled == true %}
+				<div class="policy">
+					<a href="{{ site.data.settings.footer.custom_policies.terms.url }}"
+						aria-label="{{ site.data.settings.footer.custom_policies.terms.title }}" target="_blank">{{
+						site.data.settings.footer.custom_policies.terms.title }}</a>
+				</div>
+				{% endif %}
+
+
+				{% for policy in site.data.settings.footer.client_policies %}
+				{% if policy.enabled == true %}
+				<div class="policy">
+					<a href="{{ policy.url }}" aria-label="{{ policy.title }}" target="_blank">{{ policy.title }}</a> {% unless
+					forloop.last %}|{% endunless %}
+				</div>
+				{% endif %}
+				{% endfor %}
+
+			</div>
+
+		</div>
+
+		<div class="vyral-container">
+			<p>Video Blog Website by <a href="https://www.getvyral.com" aria-label="Vyral Marketing" target="_blank">Vyral Marketing</a>
+			</p>
+		</div>
+
+	</div>
+</footer>
+
+<script>
+	function toggleNav() {
+		const sideNav = document.getElementById("mySidenav");
+		const overlay = document.getElementById("myOverlay");
+
+		sideNav.classList.toggle("open");
+		overlay.classList.toggle("open");
+
+		// When the user clicks anywhere outside of the modal, close nav
+		window.onclick = function (event) {
+			console.log('window clicked from: ' + event)
+			if (event.target == overlay) {
+				toggleNav();
+			}
+		}
+
+	}
+
+	function closeButtonNav() {
+		const bottomCta = document.getElementById("bottom-cta");
+		bottomCta.classList.toggle("closed");
+	}
+</script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+    $(document).ready(function() {
+        const slider = $('.reviews-slider');
+        const cards = $('.review-card');
+        const dots = $('.slider-dot');
+        let cardWidth = cards.outerWidth(true);
+        let currentIndex = 0;
+        let autoSlideInterval;
+        const autoSlideDelay = 5000; // 5 seconds delay between slides
+        
+        // Set initial position
+        updateSlider();
+        startAutoSlide();
+        
+        // Next button click
+        $('.slider-next').click(function() {
+            resetAutoSlide();
+            if (currentIndex < cards.length - 1) {
+                currentIndex++;
+                updateSlider();
+            }
+        });
+        
+        // Prev button click
+        $('.slider-prev').click(function() {
+            resetAutoSlide();
+            if (currentIndex > 0) {
+                currentIndex--;
+                updateSlider();
+            }
+        });
+        
+        // Dot navigation click
+        dots.click(function() {
+            resetAutoSlide();
+            currentIndex = $(this).index();
+            updateSlider();
+        });
+        
+        // Swipe functionality for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        slider.on('touchstart', function(e) {
+            resetAutoSlide();
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        slider.on('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+            startAutoSlide();
+        });
+        
+        function handleSwipe() {
+            if (touchEndX < touchStartX - 50 && currentIndex < cards.length - 1) {
+                // Swipe left
+                currentIndex++;
+                updateSlider();
+            }
+            
+            if (touchEndX > touchStartX + 50 && currentIndex > 0) {
+                // Swipe right
+                currentIndex--;
+                updateSlider();
+            }
+        }
+        
+        function updateSlider() {
+            const translateX = -currentIndex * cardWidth;
+            slider.css('transform', `translateX(${translateX}px)`);
+            
+            // Update dots
+            dots.removeClass('active');
+            dots.eq(currentIndex).addClass('active');
+            
+            // Hide/show arrows
+            $('.slider-prev').toggle(currentIndex > 0);
+            $('.slider-next').toggle(currentIndex < cards.length - 1);
+        }
+        
+        // Auto-slide functions
+        function startAutoSlide() {
+            clearInterval(autoSlideInterval);
+            autoSlideInterval = setInterval(() => {
+                if (currentIndex < cards.length - 1) {
+                    currentIndex++;
+                } else {
+                    currentIndex = 0; // Loop back to first slide
+                }
+                updateSlider();
+            }, autoSlideDelay);
+        }
+        
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+        }
+        
+        // Make responsive on window resize
+        $(window).resize(function() {
+            cardWidth = cards.outerWidth(true);
+            updateSlider();
+        });
+        
+        // Pause auto-slide when hovering over slider
+        slider.hover(
+            function() {
+                resetAutoSlide();
+            },
+            function() {
+                startAutoSlide();
+            }
+        );
+    });
+</script>

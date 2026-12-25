@@ -1,0 +1,20 @@
+{% comment %}
+  A post's picture on blog cards (the blog list, "Watch More" under a post, the Featured sidebar).
+  - "Use the video's thumbnail" on AND the post has a YouTube link: the video's YouTube thumbnail.
+  - Otherwise the post's photo (youtube_alternate_image).
+  - With neither: the site's post cover, or else its share image, so a card never shows a broken picture.
+  Reads the YouTube link the same way as youtube.html (youtu.be, watch?v=, shorts, embed, live; extra ?si= / &t= dropped).
+  Use: {% include post-thumb.html post=post %}
+{% endcomment %}
+{%- assign thumb_post = include.post -%}
+{%- assign thumb_yt = thumb_post.youtube_code | default: "" | strip | remove: 'https://' | remove: 'http://' | remove: 'www.' | replace: 'm.youtube.com', 'youtube.com' | remove: 'youtube.com/watch?v=' | remove: 'youtube.com/shorts/' | remove: 'youtube.com/embed/' | remove: 'youtube.com/live/' | remove: 'youtu.be/' | split: '?' | first | default: "" | split: '&' | first | default: "" | split: '#' | first | default: "" | strip -%}
+{%- if thumb_yt contains '/' or thumb_yt contains ' ' or thumb_yt.size < 6 -%}{%- assign thumb_yt = "" -%}{%- endif -%}
+{%- assign thumb_photo = thumb_post.youtube_alternate_image | default: "" | strip -%}
+{%- assign thumb_cover = site.data.settings.images.post_cover | default: site.data.settings.share_image | default: "" | strip -%}
+{%- if thumb_post.use_youtube_image == true and thumb_yt != "" -%}
+<img src="https://img.youtube.com/vi/{{ thumb_yt }}/maxresdefault.jpg" alt="{{ thumb_post.title }}" class="post-image" loading="lazy" />
+{%- elsif thumb_photo != "" -%}
+<img src="{{ site.baseurl }}{{ thumb_photo }}" alt="{{ thumb_post.title }}" class="post-image" loading="lazy" />
+{%- elsif thumb_cover != "" -%}
+<img src="{{ site.baseurl }}{{ thumb_cover }}" alt="{{ thumb_post.title }}" class="post-image" loading="lazy" />
+{%- endif -%}

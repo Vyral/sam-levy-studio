@@ -1,0 +1,88 @@
+{% include as-of-setup.html %}
+{%- comment -%}
+  FAQ section — shared by the homepage preview and the full /faq page.
+  Pass is_preview_mode: false from /faq; it defaults to true (preview).
+{%- endcomment -%}
+
+{%- assign is_preview = true -%}
+{%- if include.is_preview_mode == false -%}
+    {%- assign is_preview = false -%}
+{%- endif -%}
+
+{%- comment -%} Only items flagged show_on_page, so the limit counts visible items. {%- endcomment -%}
+{%- assign visible_faqs = site.data.faqs.faqs_questions | where: "show_on_page", true -%}
+
+{%- comment -%} Homepage shows a capped subset; /faq shows everything. {%- endcomment -%}
+{%- if is_preview -%}
+    {%- assign faq_limit = site.data.faqs.limit_on_homepage | default: 3 -%}
+{%- else -%}
+    {%- assign faq_limit = visible_faqs.size -%}
+{%- endif -%}
+
+{% if site.data.faqs.show_faqs_section and visible_faqs.size > 0 %}
+    <div class="faq-container">
+        <section class="faq">
+            <div class="faqs-header">
+                {% if is_preview %}
+                    <h2>Frequently Asked Questions</h2>
+                {% else %}
+                    <h1>Frequently Asked Questions</h1>
+                {% endif %}
+            </div>
+
+            {% for item in visible_faqs limit: faq_limit %}
+                <div class="faq-item">
+                    {% if is_preview %}
+                        <h3 class="faq-question" role="button" tabindex="0" aria-expanded="false">{{ item.question }}</h3>
+                    {% else %}
+                        <h2 class="faq-question" role="button" tabindex="0" aria-expanded="false">{{ item.question }}</h2>
+                    {% endif %}
+
+                    <div class="faq-answer">
+                        {{ item.answer | replace: as_of_from, as_of_to | markdownify }}
+                    </div>
+                </div>
+            {% endfor %}
+
+            {% if is_preview and visible_faqs.size > faq_limit %}
+                <div class="cta-button-container">
+                    <div class="cta-button inverted">
+                        <a href="/faq">
+                            <button>View All FAQs</button>
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+
+        </section>
+    </div>
+{% endif %}
+
+<script>
+  // Guard: this include can appear more than once on a page, and a second
+  // delegated listener would toggle twice and cancel itself out.
+  if (!window.__vyralFaqAccordionBound) {
+    window.__vyralFaqAccordionBound = true;
+
+    (function () {
+      function toggleFaq(questionEl) {
+        var item = questionEl.parentElement;
+        var isOpen = item.classList.toggle('active');
+        questionEl.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      }
+
+      document.addEventListener('click', function (event) {
+        var questionEl = event.target.closest('.faq-item .faq-question');
+        if (questionEl) toggleFaq(questionEl);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        var questionEl = event.target.closest('.faq-item .faq-question');
+        if (!questionEl) return;
+        event.preventDefault(); // stop Space from scrolling the page
+        toggleFaq(questionEl);
+      });
+    })();
+  }
+</script>

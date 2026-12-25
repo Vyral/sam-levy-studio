@@ -1,56 +1,30 @@
-{% for cta in site.data.settings.sidebar_CTA %}
-<div class="cta-sidebar-container">
-	<div class="cta-img-container">
-		{% if cta.CTA_link_text == null or cta.CTA_url == null%}
-	<a href="{{cta.first_CTA_URL}}" target="_blank">
-		{% else %}
-		<a href="{{cta.CTA_url}}" target="_blank">
-		{%endif%}
-		<img src="{{cta.CTA_image_path}}" alt="" />
-	</a>
-	</div>
-	<h5>{{cta.CTA_title | replace: '-- MARKET --', site.data.settings.client.market}}</h5>
-	<p>
-		{{cta.CTA_text}}
-	</p>
-	<div class="ctacontainer">
-		{% if cta.CTA_link_text == null or cta.CTA_url == null%}
-		<a class="ctalink" href="{{site.data.settings.CTAs.first_CTA_URL}}" target="_blank">
-			{{site.data.settings.CTAs.first_CTA_text}}
-		</a>
-		{% else %}
-		<a class="ctalink" href="{{cta.CTA_url}}" target="_blank">
-			{{cta.CTA_link_text | replace: '-- MARKET --', site.data.settings.client.market}}
-		</a>
-		{% endif %}
-	</div>
-</div>
-{% endfor %}
-{% for cta in site.data.settings.second_sidebar_CTA %}
-<div class="cta-sidebar-container">
-	<div class="cta-img-container">
-		{% if cta.CTA_link_text2 == null or cta.CTA_url2 == null%}
-	<a href="{{cta.second_CTA_URL}}" target="_blank">
-		{% else %}
-		<a href="{{cta.CTA_url2}}" target="_blank">
-		{%endif%}
-		<img src="{{cta.CTA_image_path2}}" alt="" />
-	</a>
-	</div>
-	<h5>{{cta.CTA_title2 | replace: '-- MARKET --', site.data.settings.client.market}}</h5>
-	<p>
-		{{cta.CTA_text2 | replace: '-- MARKET --', site.data.settings.client.market}}
-	</p>
-	<div class="ctacontainer">
-		{% if cta.CTA_link_text2 == null or cta.CTA_url2 == null%}
-		<a class="ctalink" href="{{site.data.settings.CTAs.second_CTA_URL}}" target="_blank">
-			{{site.data.settings.CTAs.second_CTA_text}}
-		</a>
-		{% else %}
-		<a class="ctalink" href="{{cta.CTA_url2}}" target="_blank">
-			{{cta.CTA_link_text2 | replace: '-- MARKET --', site.data.settings.client.market}}
-		</a>
-		{% endif %}
-	</div>
+{% for item in site.data.settings.sidebar_CTAs %}
+<div class="cta-card">
+
+  {% if item.video.enabled == true %}
+  <div class="video-container">
+    <div class="video-wrapper">
+      <video src="{{ item.video.path }}" playsinline autoplay muted loop></video>
+    </div>
+  </div>
+  {% else %}
+  <div class="cta-image-container">
+    <img src="{{ site.baseurl }}{{ item.image }}" alt="{{ item.title }}" loading="eager" />
+  </div>
+  {% endif %}
+
+  <div class="cta-text-container">
+    <div class="cta-title">{{ item.title }}</div>
+    <div class="cta-text">{{ item.text }}</div>
+    <div class="cta-new-button">
+
+      {% if item.open_in_new_tab == true %}
+      <a href="{{ item.url }}" target="_blank" rel="noreferrer noopener">{{ item.button_text }}</a>
+      {% else %}
+      <a href="{{ item.url }}">{{ item.button_text }}</a>
+      {% endif %}
+
+    </div>
+  </div>
 </div>
 {% endfor %}

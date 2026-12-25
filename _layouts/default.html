@@ -3,48 +3,51 @@
 
 {% include head.html %}
 
-	<body>
-		{% if site.data.settings.audit_header == true %}
-			{% include audit.html %}
-		{% endif %}
-		{% include header.html %}
-		<div class="container-fluid">
-			<div class="row">
-				<div class="col-sm-12">
+<body>
+	{% include header.html %}
+	<div class="container-fluid">
+		<div class="row">
+			<div class="col-sm-12">
 
-					{% include navigation.html %}
-				</div>
+				{% include navigation.html %}
 			</div>
-			<div class="row ">
-				<div class="col-sm-12 visible-xs visible-sm sidebar">
-					{% include socials.html %}
-					{% include search-box.html %}
-				</div>
-			</div>
+		</div>
+		<main>
 			<div class="row">
-				<div class="col-lg-7 col-md-7 col-lg-offset-1">
+				<div class="col-lg-7 col-lg-offset-1 col-md-8 col-sm-12 px-15px pt-15px">
 					{{ content }}
 				</div>
 
-			<!-- Sidebar Content // Hidden on mobile -->
-
-				<div class="col-md-5 col-lg-3 hidden-sm hidden-xs sidebar">
-					{% include socials.html %}
-					{% include search-box.html %}
-					{% include emma-form.html %}
-					{% include cta-sidebar.html %}
-					{% include lender.html %}
-					{% include blog-archive-category.html %}
-					{% include reviews.html %}
+				<div class="device-only mt-25px">
+					{% include pagination.html %}
 				</div>
-			</div>
 
+				<!-- Sidebar Content -->
+				<aside class="col-lg-3 col-md-4 col-sm-12 px-15px sidebar">
+					<div class="sidebar-container">
+						{% include socials.html %}
+						{% include cta-sidebar.html %}
+						{% include ads-sidebar.html %}
+						{% include blog-featured-sidebar.html %}
+					</div>
+				</aside>
 			</div>
-			{% include pagination.html %}
-			{% include about.html %}
-			{% include testimonials.html %}
-			{% include top-button.html %}
-			{% include bottom-navigation.html %}
-			{% include footer.html %}
-  </body>
+		</main>
+	</div>
+
+	<div class="desktop-only pt-15px pb-30px">
+		{% include pagination.html %}
+	</div>
+	
+	{% include about.html %}
+	{% include benefits.html %}
+	{% include about-me.html %}
+	{% include faqs.html is_preview_mode = true %}
+	{% include testimonials.html %}
+	{% include top-button.html %}
+	{% include bottom-navigation.html %}
+	{% include photo-wall.html %}
+	{% include footer.html %}
+</body>
+
 </html>

@@ -1,0 +1,27 @@
+{% assign posts = site.posts | where_exp:"post","post.url != page.url" %}
+
+{% if posts.size > 0 %}
+<div class="more-posts-container">
+    <h2 class="title">Watch More</h2>
+        <ul>
+            {% for post in posts limit:4 %}
+            <li>
+                <div class="blog-card">
+                    <div class="image">
+                        <a href="{{ site.baseurl }}{{post.url}}">
+    
+                            {% include post-thumb.html post=post %}
+    
+                        </a>
+                    </div>
+                    <div class="blog-title">
+                        <a href="{{ site.baseurl }}{{post.url}}">
+                            <p>{{ post.title }}</p>
+                        </a>
+                    </div>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+</div>
+{% endif %}
