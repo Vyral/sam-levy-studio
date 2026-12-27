@@ -5,6 +5,8 @@ date: 2020-11-17 16:46:40
 tags:
   - The Brokery
 excerpt: I just wanted to say thank you for supporting me in the crazy year of 2020.
+publish_as_a_podcast: true
+episode_description: I just wanted to say thank you for supporting me in the crazy year of 2020.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Happy+Thanksgiving+2020+3.mp4
 pullquote:

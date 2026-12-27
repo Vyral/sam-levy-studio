@@ -1,4 +1,4 @@
-show_faqs_section: true
+show_faqs_section: false
 limit_on_homepage: 3
 show_sidenav_link: false
 show_footer_link: false

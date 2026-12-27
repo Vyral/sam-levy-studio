@@ -5,6 +5,8 @@ date: 2020-12-02 21:39:52
 tags:
   - Home Buyer Tips
 excerpt: Here are three great reasons to consider buying a home instead of renting.
+publish_as_a_podcast: true
+episode_description: Here are three great reasons to consider buying a home instead of renting.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Buying+vs+Renting_3.mp4
 pullquote:

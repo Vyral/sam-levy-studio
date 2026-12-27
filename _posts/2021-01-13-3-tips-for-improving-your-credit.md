@@ -5,6 +5,8 @@ date: 2021-01-13 16:35:06
 tags:
   - Home Buyer Tips
 excerpt: Here’s where to start repairing your credit score.
+publish_as_a_podcast: true
+episode_description: Here’s where to start repairing your credit score.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Sam+Levy+Tips+To+Improve+Your+Credit+3.mp4
 pullquote:

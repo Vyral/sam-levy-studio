@@ -5,6 +5,8 @@ date: 2024-03-13 00:00:00
 tags:
   - Home Seller Tips
 excerpt: Here are the two main steps I take to determine the value of your home.
+publish_as_a_podcast: true
+episode_description: Here are the two main steps I take to determine the value of your home.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/How+I+Determine+the+Value+of+Your+Home+(1).mp4
 pullquote: >-

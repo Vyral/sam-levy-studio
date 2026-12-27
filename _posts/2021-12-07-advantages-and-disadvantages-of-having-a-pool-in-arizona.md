@@ -5,6 +5,8 @@ date: 2024-01-04 08:00:00
 tags:
   - Home Buyer Tips
 excerpt: Here’s what you should consider before buying a home with a pool.
+publish_as_a_podcast: true
+episode_description: Here’s what you should consider before buying a home with a pool.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Advantages+and+Disadvantages+of+Having+a+Pool+in+Arizona+(1).mp4
 pullquote: If you won’t use the pool, it might not be worth it.

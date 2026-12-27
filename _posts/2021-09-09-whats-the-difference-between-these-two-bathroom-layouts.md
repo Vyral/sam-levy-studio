@@ -5,6 +5,8 @@ date: 2024-02-12 00:00:00
 tags:
   - Real Estate
 excerpt: Here’s the difference between an en suite and a Jack and Jill bathroom.
+publish_as_a_podcast: true
+episode_description: Here’s the difference between an en suite and a Jack and Jill bathroom.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/What%E2%80%99s+the+Difference+Between+These+Two+Bathroom+Layouts_+(3).mp4
 pullquote:

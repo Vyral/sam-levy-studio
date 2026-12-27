@@ -5,6 +5,8 @@ date: 2024-06-04 06:55:00
 tags:
   - Home Seller Tips
 excerpt: Here are the top three mistakes that sellers make when they sell their homes.
+publish_as_a_podcast: true
+episode_description: Here are the top three mistakes that sellers make when they sell their homes.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/What+Mistakes+Should+Home+Sellers+Avoid_.mp4
 pullquote:

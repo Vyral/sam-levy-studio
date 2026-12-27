@@ -5,6 +5,8 @@ date: 2021-05-13 20:27:00
 tags:
   - Home Buyer Tips
 excerpt: The top three benefits of getting a home inspection as a buyer.
+publish_as_a_podcast: true
+episode_description: The top three benefits of getting a home inspection as a buyer.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Why+You+Should+Get+a+Home+Inspection+(1).mp4
 pullquote: Inspectors check everything, so you know what you’re buying.

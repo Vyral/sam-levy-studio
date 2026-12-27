@@ -5,6 +5,8 @@ date: 2021-09-28 09:30:00
 tags:
   - Real Estate
 excerpt: Here’s my conversation with lender Jimmy Vercellino about VA loans.
+publish_as_a_podcast: true
+episode_description: Here’s my conversation with lender Jimmy Vercellino about VA loans.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Destigmatizing+the+VA+Loan+(4).mp4
 pullquote:

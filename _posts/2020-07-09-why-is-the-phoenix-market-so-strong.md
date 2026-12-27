@@ -7,6 +7,10 @@ tags:
 excerpt: >-
   The Phoenix market is currently very strong—and I don’t see us slowing down
   anytime soon.
+publish_as_a_podcast: true
+episode_description: >-
+  The Phoenix market is currently very strong—and I don’t see us slowing down
+  anytime soon.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Why+Phoenix+Is+a+Strong+Market+3.mp4
 pullquote:

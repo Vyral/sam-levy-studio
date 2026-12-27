@@ -5,6 +5,8 @@ date: 2022-01-03 20:47:00
 tags:
   - The Brokery
 excerpt: Here’s a quick look at a recent event supporting the youth of Phoenix.
+publish_as_a_podcast: true
+episode_description: Here’s a quick look at a recent event supporting the youth of Phoenix.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2022/Supporting+G+Road+at+the+Future+of+Phoenix+(1).mp4
 pullquote:

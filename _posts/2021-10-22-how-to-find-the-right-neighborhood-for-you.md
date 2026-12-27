@@ -5,6 +5,8 @@ date: 2024-01-29 08:00:00
 tags:
     - Home Buyer Tips
 excerpt: What to consider when looking for a neighborhood in which to buy a home.
+publish_as_a_podcast: true
+episode_description: What to consider when looking for a neighborhood in which to buy a home.
 enclosure: >-
     https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/How+To+Find+the+Right+Neighborhood+For+You+(1).mp4
 pullquote: Your first step needs to be getting pre-qualified with a lender.

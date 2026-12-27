@@ -5,6 +5,8 @@ date: 2023-12-12 00:00:00
 tags:
   - Real Estate
 excerpt: These three outdoor projects will help revitalize your Phoenix home.
+publish_as_a_podcast: true
+episode_description: These three outdoor projects will help revitalize your Phoenix home.
 enclosure: https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/videoplayback+(1).mp4
 pullquote:
 enclosure_type: video/mp4

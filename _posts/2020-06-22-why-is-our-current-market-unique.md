@@ -5,6 +5,8 @@ date: 2020-06-22 17:11:12
 tags:
   - Market Update
 excerpt: Our current market is unique because both buyers and sellers can benefit.
+publish_as_a_podcast: true
+episode_description: Our current market is unique because both buyers and sellers can benefit.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+We+Are+in+a+Unique+Market+with+captions+4.mp4
 pullquote: It’s an outstanding time to be a buyer or seller in our current market!

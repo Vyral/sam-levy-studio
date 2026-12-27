@@ -5,6 +5,8 @@ date: 2021-08-24 11:55:00
 tags:
   - Home Seller Tips
 excerpt: What is the optimal strategy for correctly pricing your house?
+publish_as_a_podcast: true
+episode_description: What is the optimal strategy for correctly pricing your house?
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/How+You+Should+Price+Your+Home+(1).mp4
 pullquote:

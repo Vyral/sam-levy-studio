@@ -5,6 +5,8 @@ date: 2022-05-05 15:39:00
 tags:
   - Home Buyer Tips
 excerpt: Here is my best advice for first-time homebuyers in this market.
+publish_as_a_podcast: true
+episode_description: Here is my best advice for first-time homebuyers in this market.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2022/Essential+Advice+for+First-Time+Homebuyers+(2).mp4
 pullquote:

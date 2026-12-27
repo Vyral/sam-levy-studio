@@ -5,6 +5,8 @@ date: 2024-01-16 07:14:00
 tags:
     - Home Seller Tips
 excerpt: Here’s what you need to know if you’re considering remodeling your home.
+publish_as_a_podcast: true
+episode_description: Here’s what you need to know if you’re considering remodeling your home.
 enclosure: >-
     https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Remodeling_+The+Best+Bang+for+Your+Buck+(1).mp4
 pullquote: >-

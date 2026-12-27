@@ -7,6 +7,10 @@ tags:
 excerpt: >-
   Learn how to prioritize your home-buying essentials to avoid buyer’s remorse
   later on.
+publish_as_a_podcast: true
+episode_description: >-
+  Learn how to prioritize your home-buying essentials to avoid buyer’s remorse
+  later on.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Must+Haves+vs+Wants+4.mp4
 pullquote:

@@ -7,6 +7,10 @@ tags:
 excerpt: >-
   I’m your resource if you need help with renovations, refinancing, or your next
   real estate move, even after our deal is done.
+publish_as_a_podcast: true
+episode_description: >-
+  I’m your resource if you need help with renovations, refinancing, or your next
+  real estate move, even after our deal is done.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Use+Me+as+a+Resource+2.mp4
 pullquote:

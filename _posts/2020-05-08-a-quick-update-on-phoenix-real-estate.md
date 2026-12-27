@@ -5,6 +5,8 @@ date: 2020-05-08 20:21:00
 tags:
   - Market Update
 excerpt: Here’s how our market has been affected by COVID-19.
+publish_as_a_podcast: true
+episode_description: Here’s how our market has been affected by COVID-19.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/A+Quick+Update+on+Phoenix+Real+Estate.mp4
 pullquote:

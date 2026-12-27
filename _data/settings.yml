@@ -576,11 +576,11 @@ footer:
       state: Ohio
       country: United States
     privacy:
-      enabled: true
+      enabled: false
       title: Privacy Policy
       url: /privacy-policy
     terms:
-      enabled: true
+      enabled: false
       title: Terms and Conditions
       url: /terms-and-conditions
   client_policies:

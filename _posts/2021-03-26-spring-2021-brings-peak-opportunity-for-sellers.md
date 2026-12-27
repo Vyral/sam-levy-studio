@@ -5,6 +5,8 @@ date: 2021-03-26 14:10:00
 tags:
   - Home Seller Tips
 excerpt: Here’s why spring 2021 is rife with opportunities for home sellers.
+publish_as_a_podcast: true
+episode_description: Here’s why spring 2021 is rife with opportunities for home sellers.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Sam+Levy+Why+You+Should+Consider+Selling+Now+4.mp4
 pullquote: Consider selling now to take advantage of unprecedented demand.

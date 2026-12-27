@@ -7,6 +7,10 @@ tags:
 excerpt: >-
   Here are a few pros and cons when it comes to buying a new build versus a
   resale home.
+publish_as_a_podcast: true
+episode_description: >-
+  Here are a few pros and cons when it comes to buying a new build versus a
+  resale home.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+New+Build+vs+Resale+with+captions+3.mp4
 pullquote: >-

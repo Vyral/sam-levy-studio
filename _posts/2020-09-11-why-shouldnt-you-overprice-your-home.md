@@ -7,6 +7,10 @@ tags:
 excerpt: >-
   Overpricing your home can lead to frustration, low offers, and missed
   opportunities when selling.
+publish_as_a_podcast: true
+episode_description: >-
+  Overpricing your home can lead to frustration, low offers, and missed
+  opportunities when selling.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Why+You+Shouldn't+Overprice+Your+Home+3.mp4
 pullquote: Overpricing your home can cost you time, money, and peace of mind.

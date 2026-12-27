@@ -7,6 +7,10 @@ tags:
 excerpt: >-
   The holiday season has officially arrived. We hope you enjoy this wonderful
   time of year and make some fantastic memories.
+publish_as_a_podcast: true
+episode_description: >-
+  The holiday season has officially arrived. We hope you enjoy this wonderful
+  time of year and make some fantastic memories.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Buying+vs+Renting_3.mp4
 pullquote:

@@ -5,6 +5,8 @@ date: 2021-02-23 18:01:39
 tags:
   - Home Buyer Tips
 excerpt: What is the minimum down payment amount for a conventional loan?
+publish_as_a_podcast: true
+episode_description: What is the minimum down payment amount for a conventional loan?
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Sam+Levy+The+Minimum+Requirement+for+a+Down+Payment+3.mp4
 pullquote:

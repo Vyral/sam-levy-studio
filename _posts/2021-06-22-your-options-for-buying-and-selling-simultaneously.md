@@ -5,6 +5,8 @@ date: 2021-06-22 10:00:00
 tags:
   - Real Estate
 excerpt: These are the two options available when buying and selling.
+publish_as_a_podcast: true
+episode_description: These are the two options available when buying and selling.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Your+Options+for+Buying+and+Selling+Simultaneously+(1).mp4
 pullquote:

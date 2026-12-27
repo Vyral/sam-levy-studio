@@ -5,6 +5,8 @@ date: 2021-06-08 10:00:00
 tags:
   - Home Buyer Tips
 excerpt: Here’s how to be more competitive as a homebuyer in this market.
+publish_as_a_podcast: true
+episode_description: Here’s how to be more competitive as a homebuyer in this market.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Tips+for+Winning+Against+Multiple+Offers+(1).mp4
 pullquote:

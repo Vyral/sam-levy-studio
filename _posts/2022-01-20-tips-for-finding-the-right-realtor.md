@@ -5,6 +5,8 @@ date: 2022-01-20 08:00:00
 tags:
   - Expert Advice
 excerpt: Here are some helpful tips if you’re looking to find a great Realtor to hire.
+publish_as_a_podcast: true
+episode_description: Here are some helpful tips if you’re looking to find a great Realtor to hire.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2022/Tips+for+Finding+the+Right+Realtor+(1).mp4
 pullquote:

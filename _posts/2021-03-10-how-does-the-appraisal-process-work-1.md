@@ -6,6 +6,8 @@ tags:
   - Home Buyer Tips
   - Home Seller Tips
 excerpt: Here’s what homebuyers (and sellers) should know about home appraisals.
+publish_as_a_podcast: true
+episode_description: Here’s what homebuyers (and sellers) should know about home appraisals.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Sam+Levy+What+Is+an+Appraisal+3.mp4
 pullquote: Appraisals are incredibly important to all financed real estate transactions.

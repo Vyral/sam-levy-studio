@@ -5,6 +5,8 @@ date: 2021-04-29 13:49:00
 tags:
   - Home Buyer Tips
 excerpt: Here’s why you need to get pre-approved instead of pre-qualified.
+publish_as_a_podcast: true
+episode_description: Here’s why you need to get pre-approved instead of pre-qualified.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/3+Great+Benefits+to+Getting+Pre-Approved.mp4
 pullquote:

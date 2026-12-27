@@ -5,6 +5,8 @@ date: 2021-08-10 08:10:00
 tags:
   - Real Estate
 excerpt: Here’s a quick explanation of these two common pricing terms.
+publish_as_a_podcast: true
+episode_description: Here’s a quick explanation of these two common pricing terms.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/What%E2%80%99s+the+Difference+Between+List+Price+and+Sales+Price_+(1).mp4
 pullquote:

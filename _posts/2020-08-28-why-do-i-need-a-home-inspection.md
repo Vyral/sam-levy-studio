@@ -7,6 +7,10 @@ tags:
 excerpt: >-
   Home inspections can uncover hidden issues, help negotiate with sellers, and
   give buyers peace of mind.
+publish_as_a_podcast: true
+episode_description: >-
+  Home inspections can uncover hidden issues, help negotiate with sellers, and
+  give buyers peace of mind.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2020/Sam+Levy+Why+It's+Important+To+Get+a+Home+Inspection+with+captions.mp4
 pullquote:

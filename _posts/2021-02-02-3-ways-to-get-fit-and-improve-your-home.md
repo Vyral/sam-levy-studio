@@ -5,6 +5,8 @@ date: 2021-02-02 15:03:59
 tags:
   - Expert Advice
 excerpt: Here are three ways you can improve your home and fitness at the same time.
+publish_as_a_podcast: true
+episode_description: Here are three ways you can improve your home and fitness at the same time.
 enclosure: >-
   https://vyralmarketing.s3.amazonaws.com/Sam+Levy/2021/Sam+Levy+Tips+To+Improve+Your+Fitness+3.mp4
 pullquote:
