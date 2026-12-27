@@ -1,0 +1,61 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+The list of pages search engines read. It lists the same pages as the jekyll-sitemap plugin (which steps aside when
+this file exists), plus the home page and the blog list pages (/page2/ and so on), which the plugin leaves out
+because of how jekyll-paginate-v2 makes them. To keep a page out, put "sitemap: false" at the top of that page.
+{%- endcomment %}
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign listed = "|" -%}
+{%- assign lists = site.pages | where_exp: "doc", "doc.sitemap != false" -%}
+{%- for doc in lists -%}
+{%- assign address = doc.url | replace: "/index.html", "/" -%}
+{%- assign ending = address | slice: -1 -%}
+{%- assign mark = address | prepend: "|" | append: "|" -%}
+{%- unless ending != "/" or listed contains mark -%}
+{%- assign listed = listed | append: address | append: "|" %}
+<url>
+<loc>{{ address | absolute_url | xml_escape }}</loc>
+</url>
+{%- endunless -%}
+{%- endfor -%}
+{%- assign collections = site.collections | where_exp: "collection", "collection.output != false" -%}
+{%- for collection in collections -%}
+{%- assign docs = collection.docs | where_exp: "doc", "doc.sitemap != false" -%}
+{%- for doc in docs %}
+<url>
+<loc>{{ doc.url | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
+{%- if doc.last_modified_at or doc.date %}
+<lastmod>{{ doc.last_modified_at | default: doc.date | date_to_xmlschema }}</lastmod>
+{%- endif %}
+</url>
+{%- endfor -%}
+{%- endfor -%}
+{%- assign pages = site.html_pages | where_exp: "doc", "doc.sitemap != false" | where_exp: "doc", "doc.url != '/404.html'" -%}
+{%- for doc in pages -%}
+{%- assign address = doc.url | replace: "/index.html", "/" -%}
+{%- assign mark = address | prepend: "|" | append: "|" -%}
+{%- unless listed contains mark -%}
+{%- assign listed = listed | append: address | append: "|" %}
+<url>
+<loc>{{ address | absolute_url | xml_escape }}</loc>
+{%- if doc.last_modified_at %}
+<lastmod>{{ doc.last_modified_at | date_to_xmlschema }}</lastmod>
+{%- endif %}
+</url>
+{%- endunless -%}
+{%- endfor -%}
+{%- for file in site.static_files -%}
+{%- if file.extname == ".html" or file.extname == ".htm" or file.extname == ".xhtml" or file.extname == ".pdf" -%}
+{%- unless file.sitemap == false or file.name == "404.html" %}
+<url>
+<loc>{{ file.path | replace: "/index.html", "/" | absolute_url | xml_escape }}</loc>
+<lastmod>{{ file.modified_time | date_to_xmlschema }}</lastmod>
+</url>
+{%- endunless -%}
+{%- endif -%}
+{%- endfor %}
+</urlset>
